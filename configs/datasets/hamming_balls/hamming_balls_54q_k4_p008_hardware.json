@@ -1,0 +1,82 @@
+{
+  "output": {
+    "base_dir": "out_benchmark_suite_hamming_balls",
+    "suite_name": "benchmark_suite_hamming_balls_54q_K4_p008"
+  },
+  "runs": [
+    {
+      "name": "hamming_balls_54q_K4_p008",
+      "dataset": {
+        "name": "hamming_balls",
+        "params": {
+          "n_qubits": 54,
+          "K": 4,
+          "p": 0.08,
+          "pattern_seed": 0
+        }
+      },
+      "plot": {
+        "kind": "hamming_balls_mode_evolution",
+        "params": {
+          "radius_fraction": 0.2,
+          "filename": "hamming_balls_mode_evolution.pdf"
+        }
+      },
+      "config": {
+        "train_samples": 1600,
+        "data_seed": 42,
+        "n_samples": 400,
+        "n_models": 10,
+        "learning_rate": 0.01,
+        "epochs_per_step": 512,
+        "caching_level": "none",
+        "init_baseline": "covariance",
+        "init_later": "random",
+        "lambda_dual": 1.0,
+        "lambda_schedule": {
+          "type": "frank_wolfe",
+          "gamma": 0.75,
+          "tau": 1.0
+        },
+        "sigma": [
+          0.5,
+          1.0,
+          2.0
+        ],
+        "n_ops": 2048,
+        "weight_strategy": "frank_wolfe",
+        "baseline": "none",
+        "shots": 1000,
+        "dynamic_is": true,
+        "dynamic_is_within_shell": "shell_uniform",
+        "dynamic_is_beta": 0.05,
+        "exact_sampling": true,
+        "acceptance_metric": "training_mmd",
+        "skip_sampling": true,
+        "final_eval_sampling": false,
+        "save_circuit_artifacts": true,
+        "report_fcfw": true,
+        "keep_models_for_diagnosis": true,
+        "stop_on_reject": false,
+        "rng_seed": 42,
+        "turbo": 10,
+        "circuit_config": {
+          "topology": "aphrodite",
+          "n_ancilla": 0
+        },
+        "dataset_metrics": true,
+        "exact_metrics": {
+          "enabled": true,
+          "max_qubits": 20,
+          "phases": {
+            "baseline": true,
+            "steps": true,
+            "final": true,
+            "per_model": true,
+            "fcfw": true
+          }
+        }
+      }
+    }
+  ]
+}

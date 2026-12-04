@@ -1,0 +1,30 @@
+[project]
+name = "iqp-boost"
+version = "0.1.0"
+description = "Exact quadratic functional boosting for shallow IQP circuit Born machines"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "iqpopt",
+    "jax>=0.10.0",
+    "matplotlib>=3.10.8",
+    "networkx>=3.6.1",
+    "optuna>=4.6.0",
+    "torch>=2.0.0",  # required by Optuna's GPSampler
+]
+
+[project.optional-dependencies]
+# Only needed to run circuits on IQM hardware or the Qiskit Aer simulator (scripts/run_backend_inference.py).
+hardware = [
+    "qiskit",
+    "qiskit-aer",
+    "iqm-client[qiskit]>=34.0.4",
+]
+
+[tool.uv.sources]
+iqpopt = { git = "https://github.com/XanaduAI/iqpopt", rev = "bf207502c317364746bd56ae0dd1b4d04e492c7b" }
+
+[dependency-groups]
+dev = [
+    "pytest",
+]

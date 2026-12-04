@@ -1,0 +1,199 @@
+{
+  "study_name": "hopfield_20q_p2_b15_grid_2d",
+  "best_trial": 150,
+  "objective_metric": "tvd_exact",
+  "best_value": 0.21030724192982608,
+  "best_params": {
+    "learning_rate": 0.010702256753484922,
+    "dynamic_is": true,
+    "dynamic_is_beta": 0.03528559422906294,
+    "lambda_schedule.gamma": 1.0,
+    "lambda_schedule.tau": 1.9335387981783363,
+    "sigma.n_sigmas": 2,
+    "sigma.bodyness_raw_0": 0.6643070515152395,
+    "sigma.bodyness_raw_1": 0.6648510977625316
+  },
+  "best_user_attrs": {
+    "sampled_config": {
+      "learning_rate": 0.010702256753484922,
+      "dynamic_is": true,
+      "dynamic_is_beta": 0.03528559422906294,
+      "lambda_schedule.gamma": 1.0,
+      "lambda_schedule.tau": 1.9335387981783363,
+      "sigma.n_sigmas": 2,
+      "sigma.bodyness_targets": [
+        5.748025706970393,
+        7.252323672324
+      ],
+      "sigma.values": [
+        0.7646289374412671,
+        0.6221318012312015
+      ]
+    },
+    "final_stats": {
+      "mmd": -0.00025206804275512695,
+      "kl": 7.93024374852517,
+      "jsd": 0.5007860680276486,
+      "tvd": 0.47203667710081987,
+      "validity": NaN,
+      "coverage": NaN,
+      "precision": NaN,
+      "recall": NaN,
+      "support_match": NaN,
+      "f_score": NaN,
+      "corr_fro": 0.9229027951801173,
+      "kl_exact": 0.2204751791707389,
+      "jsd_exact": 0.22422769057718697,
+      "tvd_exact": 0.21030724192982608
+    },
+    "output_dir": "out/hpo/hopfield_20q_p2_b15_grid_2d/trials/trial_0150",
+    "model_path": "out/hpo/hopfield_20q_p2_b15_grid_2d/trials/trial_0150/ensemble.npz",
+    "n_models_accepted": 10,
+    "weights": [
+      0.1768447374513811,
+      0.09146169583873542,
+      0.09146169583873542,
+      0.09146169583873542,
+      0.09146169583873544,
+      0.09146169583873544,
+      0.09146169583873544,
+      0.09146169583873544,
+      0.09146169583873544,
+      0.09146169583873544
+    ],
+    "ensemble_fcfw_weights": [
+      0.08565020036725932,
+      0.07543661028086374,
+      0.07905355298957303,
+      0.07617339105927579,
+      0.11288975463925473,
+      0.09212500401675608,
+      0.14072074491033804,
+      0.13395566625199076,
+      0.07933680833896874,
+      0.12465826714571984
+    ]
+  },
+  "best_model_path": "out/hpo/hopfield_20q_p2_b15_grid_2d/best_model.npz",
+  "best_config_path": "out/hpo/hopfield_20q_p2_b15_grid_2d/best_config.json",
+  "config_path": "configs/hpo/hopfield/grid_2d/hopfield_20q_p2_b15_grid_2d.json",
+  "best_retrains": {
+    "summary_path": "out/hpo/hopfield_20q_p2_b15_grid_2d/best_retrains/summary.json",
+    "aggregates": {
+      "final_stats": {
+        "corr_fro": {
+          "mean": 0.8884944414563737,
+          "std": 0.14860399584184067
+        },
+        "jsd": {
+          "mean": 0.4943164835910905,
+          "std": 0.004208959559830553
+        },
+        "jsd_exact": {
+          "mean": 0.21659256942189944,
+          "std": 0.0029369695836361813
+        },
+        "kl": {
+          "mean": 7.70186583633998,
+          "std": 0.2035536715915731
+        },
+        "kl_exact": {
+          "mean": 0.21359578716107164,
+          "std": 0.0129973122887369
+        },
+        "mmd": {
+          "mean": -0.0001994676887989044,
+          "std": 0.00012541765979076514
+        },
+        "tvd": {
+          "mean": 0.47042320552339145,
+          "std": 0.00784284520521932
+        },
+        "tvd_exact": {
+          "mean": 0.20539137071976726,
+          "std": 0.0010829828837362263
+        }
+      },
+      "baseline_stats": {
+        "corr_fro": {
+          "mean": 10.752837992891576,
+          "std": 0.011864405950741138
+        },
+        "jsd": {
+          "mean": 0.7099740698796143,
+          "std": 0.005569019405892009
+        },
+        "jsd_exact": {
+          "mean": 0.6130076567058778,
+          "std": 0.0019959770004413795
+        },
+        "kl": {
+          "mean": 15.839499381307082,
+          "std": 0.5613996992746055
+        },
+        "kl_exact": {
+          "mean": 8.453866660621452,
+          "std": 0.1725258060710739
+        },
+        "mmd": {
+          "mean": 0.019668187387287615,
+          "std": 0.0009635246387044501
+        },
+        "training_loss": {
+          "mean": 0.020431167155540293,
+          "std": 0.0011960805712145203
+        },
+        "tvd": {
+          "mean": 0.8146543590635669,
+          "std": 0.00557510984812422
+        },
+        "tvd_exact": {
+          "mean": 0.6909483484709806,
+          "std": 0.0008435658872612008
+        }
+      },
+      "ensemble_fcfw_stats": {
+        "corr_fro": {
+          "mean": 0.6934634057801473,
+          "std": 0.10794126208162289
+        },
+        "jsd": {
+          "mean": 0.48361607621737057,
+          "std": 0.005117180238408777
+        },
+        "jsd_exact": {
+          "mean": 0.20001888823464398,
+          "std": 0.0034098600143772774
+        },
+        "kl": {
+          "mean": 7.6972541990298025,
+          "std": 0.09451470096751728
+        },
+        "kl_exact": {
+          "mean": 0.1965036889251146,
+          "std": 0.008227365472833897
+        },
+        "mmd": {
+          "mean": -0.0003939460963010788,
+          "std": 0.00019260162869222296
+        },
+        "tvd": {
+          "mean": 0.45301405446561815,
+          "std": 0.006177803593356968
+        },
+        "tvd_exact": {
+          "mean": 0.18954683860931015,
+          "std": 0.0034317766762062547
+        }
+      }
+    },
+    "plots": {
+      "metrics_comparison_pdf": "out/hpo/hopfield_20q_p2_b15_grid_2d/plots/metrics_comparison.pdf",
+      "metrics_comparison_png": "out/hpo/hopfield_20q_p2_b15_grid_2d/plots/metrics_comparison.png",
+      "metric_trends_pdf": "out/hpo/hopfield_20q_p2_b15_grid_2d/plots/metric_trends.pdf",
+      "metric_trends_png": "out/hpo/hopfield_20q_p2_b15_grid_2d/plots/metric_trends.png",
+      "weight_distribution_pdf": "out/hpo/hopfield_20q_p2_b15_grid_2d/plots/weight_distribution.pdf",
+      "weight_distribution_png": "out/hpo/hopfield_20q_p2_b15_grid_2d/plots/weight_distribution.png"
+    }
+  }
+}

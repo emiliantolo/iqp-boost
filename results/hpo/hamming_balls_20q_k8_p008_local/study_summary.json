@@ -1,0 +1,256 @@
+{
+  "study_name": "hamming_balls_20q_k8_p008_local",
+  "best_trial": 147,
+  "objective_metric": "tvd_exact",
+  "best_value": 0.6891712236279994,
+  "best_params": {
+    "learning_rate": 0.0041026090331078395,
+    "dynamic_is": true,
+    "dynamic_is_beta": 0.010000000000000004,
+    "lambda_schedule.gamma": 0.010000000000000004,
+    "lambda_schedule.tau": 10.0,
+    "sigma.n_sigmas": 3,
+    "sigma.bodyness_raw_0": 0.9999999999999999,
+    "sigma.bodyness_raw_1": 0.7457170471253955,
+    "sigma.bodyness_raw_2": 0.7295678878198996
+  },
+  "best_user_attrs": {
+    "sampled_config": {
+      "learning_rate": 0.0041026090331078395,
+      "dynamic_is": true,
+      "dynamic_is_beta": 0.010000000000000004,
+      "lambda_schedule.gamma": 0.010000000000000004,
+      "lambda_schedule.tau": 10.0,
+      "sigma.n_sigmas": 3,
+      "sigma.bodyness_targets": [
+        5.169234482047357,
+        6.772589101602532,
+        9.899999999999999
+      ],
+      "sigma.values": [
+        0.8289810109039055,
+        0.6649239369009603,
+        0.32950511449113085
+      ]
+    },
+    "final_stats": {
+      "mmd": 0.0071918713704993325,
+      "kl": 17.409834676580655,
+      "jsd": 0.7462803854973282,
+      "tvd": 0.8600118626950517,
+      "validity": NaN,
+      "coverage": NaN,
+      "precision": NaN,
+      "recall": NaN,
+      "support_match": NaN,
+      "f_score": NaN,
+      "corr_fro": 3.563613024807267,
+      "kl_exact": 4.322079314776717,
+      "jsd_exact": 0.6212636180892075,
+      "tvd_exact": 0.6891712236279994
+    },
+    "output_dir": "out/hpo/hamming_balls_20q_k8_p008_local/trials/trial_0147",
+    "model_path": "out/hpo/hamming_balls_20q_k8_p008_local/trials/trial_0147/ensemble.npz",
+    "n_models_accepted": 10,
+    "weights": [
+      0.9938292081472446,
+      0.0009043031921267016,
+      0.0008296359560795425,
+      0.0007664073497270601,
+      0.0007121726623625293,
+      0.000665137910145124,
+      0.0006239567637383903,
+      0.0005875990712074304,
+      0.0005552631578947371,
+      0.0005263157894736843
+    ],
+    "ensemble_fcfw_weights": [
+      1.0,
+      0.0,
+      4.640385298237959e-17,
+      3.3801747617738784e-18,
+      2.8034029011724515e-18,
+      0.0,
+      1.2859378050975504e-17,
+      9.26197154750774e-18,
+      3.91053067392204e-19,
+      0.0
+    ]
+  },
+  "best_model_path": "out/hpo/hamming_balls_20q_k8_p008_local/best_model.npz",
+  "best_config_path": "out/hpo/hamming_balls_20q_k8_p008_local/best_config.json",
+  "config_path": "configs/hpo/hamming_balls/local/hamming_balls_20q_k8_p008_local.json",
+  "hamming_balls_metrics": {
+    "ensemble": {
+      "recall_distance": 4.216,
+      "coverage": 1.0,
+      "per_center_coverage": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "per_center_hit_counts": [
+        1,
+        74,
+        109,
+        88,
+        98,
+        1,
+        1,
+        4
+      ],
+      "mean_distance_to_nearest_center": 4.216,
+      "median_distance_to_nearest_center": 4.0
+    },
+    "ensemble_fcfw": {
+      "recall_distance": 4.066,
+      "coverage": 0.75,
+      "per_center_coverage": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "per_center_hit_counts": [
+        1,
+        72,
+        122,
+        104,
+        95,
+        0,
+        0,
+        2
+      ],
+      "mean_distance_to_nearest_center": 4.066,
+      "median_distance_to_nearest_center": 4.0
+    }
+  },
+  "best_retrains": {
+    "summary_path": "out/hpo/hamming_balls_20q_k8_p008_local/best_retrains/summary.json",
+    "aggregates": {
+      "final_stats": {
+        "corr_fro": {
+          "mean": 3.6136417069951454,
+          "std": 0.2644572002506358
+        },
+        "jsd": {
+          "mean": 0.7425487801567106,
+          "std": 0.008309309914674542
+        },
+        "jsd_exact": {
+          "mean": 0.6317520112656281,
+          "std": 0.005817504263815472
+        },
+        "kl": {
+          "mean": 17.198076245719804,
+          "std": 0.3573641700399867
+        },
+        "kl_exact": {
+          "mean": 4.6130712001844865,
+          "std": 0.28403412933008154
+        },
+        "mmd": {
+          "mean": 0.008914515050128103,
+          "std": 0.00044035092529668324
+        },
+        "tvd": {
+          "mean": 0.8506121912836043,
+          "std": 0.01750227508230148
+        },
+        "tvd_exact": {
+          "mean": 0.7016151097087737,
+          "std": 0.009369550600544707
+        }
+      },
+      "baseline_stats": {
+        "corr_fro": {
+          "mean": 3.4939693563342153,
+          "std": 0.28960016578286696
+        },
+        "jsd": {
+          "mean": 0.7451136567735147,
+          "std": 0.005005977972541519
+        },
+        "jsd_exact": {
+          "mean": 0.6248849514966919,
+          "std": 0.008306137127797677
+        },
+        "kl": {
+          "mean": 17.07983691553148,
+          "std": 0.27289617665776517
+        },
+        "kl_exact": {
+          "mean": 4.593799780277293,
+          "std": 0.3665418463920569
+        },
+        "mmd": {
+          "mean": 0.009043211381261547,
+          "std": 0.00035309934558633846
+        },
+        "training_loss": {
+          "mean": 0.009065342081735657,
+          "std": 0.0004487953998798082
+        },
+        "tvd": {
+          "mean": 0.8605787230700664,
+          "std": 0.008106551409116014
+        },
+        "tvd_exact": {
+          "mean": 0.6960558296516755,
+          "std": 0.010487752070161211
+        }
+      },
+      "ensemble_fcfw_stats": {
+        "corr_fro": {
+          "mean": 3.6180367810891503,
+          "std": 0.26581471429785825
+        },
+        "jsd": {
+          "mean": 0.7446118506967832,
+          "std": 0.009017783407464402
+        },
+        "jsd_exact": {
+          "mean": 0.6318446847582058,
+          "std": 0.005662783159014509
+        },
+        "kl": {
+          "mean": 17.292030517055746,
+          "std": 0.41053604029060775
+        },
+        "kl_exact": {
+          "mean": 4.842801179132024,
+          "std": 0.45310893770007943
+        },
+        "mmd": {
+          "mean": 0.008901093946769833,
+          "std": 0.00038598666716090497
+        },
+        "tvd": {
+          "mean": 0.8536217782750238,
+          "std": 0.01738239823134085
+        },
+        "tvd_exact": {
+          "mean": 0.7012883314392673,
+          "std": 0.009289759888010698
+        }
+      }
+    },
+    "plots": {
+      "metrics_comparison_pdf": "out/hpo/hamming_balls_20q_k8_p008_local/plots/metrics_comparison.pdf",
+      "metrics_comparison_png": "out/hpo/hamming_balls_20q_k8_p008_local/plots/metrics_comparison.png",
+      "metric_trends_pdf": "out/hpo/hamming_balls_20q_k8_p008_local/plots/metric_trends.pdf",
+      "metric_trends_png": "out/hpo/hamming_balls_20q_k8_p008_local/plots/metric_trends.png",
+      "weight_distribution_pdf": "out/hpo/hamming_balls_20q_k8_p008_local/plots/weight_distribution.pdf",
+      "weight_distribution_png": "out/hpo/hamming_balls_20q_k8_p008_local/plots/weight_distribution.png"
+    }
+  }
+}
