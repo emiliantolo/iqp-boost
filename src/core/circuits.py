@@ -313,6 +313,69 @@ def aachen_connectivity() -> dict[int, list[int]]:
     return connectivity
 
 
+def aphrodite_connectivity() -> dict[int, list[int]]:
+    """Return the IQM Emerald / Aphrodite 54-qubit square-lattice connectivity."""
+    connectivity = {i: [] for i in range(54)}
+
+    connections = [
+        (0, 1), (0, 4),
+        (1, 5),
+        (2, 3), (2, 8),
+        (3, 4), (3, 9),
+        (4, 5), (4, 10),
+        (5, 6), (5, 11),
+        (6, 12),
+        (7, 8), (7, 15),
+        (8, 9), (8, 16),
+        (9, 10), (9, 17),
+        (10, 11), (10, 18),
+        (11, 12), (11, 19),
+        (12, 13), (12, 20),
+        (13, 21),
+        (14, 15), (14, 22),
+        (15, 16), (15, 23),
+        (16, 17), (16, 24),
+        (17, 18), (17, 25),
+        (18, 19), (18, 26),
+        (19, 20), (19, 27),
+        (20, 21), (20, 28),
+        (21, 29),
+        (22, 23),
+        (23, 24), (23, 31),
+        (24, 25), (24, 32),
+        (25, 26), (25, 33),
+        (26, 27), (26, 34),
+        (27, 28), (27, 35),
+        (28, 29), (28, 36),
+        (29, 30), (29, 37),
+        (30, 38),
+        (31, 32), (31, 39),
+        (32, 33), (32, 40),
+        (33, 34), (33, 41),
+        (34, 35), (34, 42),
+        (35, 36), (35, 43),
+        (36, 37), (36, 44),
+        (37, 38), (37, 45),
+        (39, 40),
+        (40, 41), (40, 46),
+        (41, 42), (41, 47),
+        (42, 43), (42, 48),
+        (43, 44), (43, 49),
+        (44, 45), (44, 50),
+        (46, 47),
+        (47, 48), (47, 51),
+        (48, 49), (48, 52),
+        (49, 50), (49, 53),
+        (51, 52),
+        (52, 53),
+    ]
+
+    for q1, q2 in connections:
+        connectivity[q1].append(q2)
+        connectivity[q2].append(q1)
+    return connectivity
+
+
 def connectivity_gates(connectivity_graph: dict[int, list[int]], num_positions: int) -> list:
     """Create one-qubit gates plus two-qubit gates for connected pairs."""
     single_qubit_gates = [[[np.int64(i)]] for i in range(num_positions)]
@@ -341,7 +404,7 @@ def setup_iqp_circuit(n_qubits: int, topology: str = 'neighbour', n_ancilla: int
     
     Args:
         n_qubits: Number of visible qubits (data qubits)
-        topology: Gate structure ('neighbour', 'random', 'local', 'grid2d', 'aachen_heavy_hex', 'physical_qpu', 'covariance')
+        topology: Gate structure ('neighbour', 'random', 'local', 'grid2d', 'aachen_heavy_hex', 'aphrodite', 'physical_qpu', 'covariance')
                 n_ancilla: Number of ancilla (hidden) qubits to add.
             kwargs.data: Optional training data used by data-driven topologies.
                 kwargs.ancilla_topology_mode: How to wire ancilla qubits when n_ancilla > 0:
@@ -423,6 +486,19 @@ def setup_iqp_circuit(n_qubits: int, topology: str = 'neighbour', n_ancilla: int
         desc = (
             f"Qubits: {n_qubits}\n"
             f"Aachen heavy-hex topology: {len(gates)} parameters\n"
+            f"one_qubit={n_one}, two_qubit={n_two}"
+        )
+    elif topology == 'aphrodite':
+        if n_ancilla > 0:
+            raise ValueError("aphrodite currently supports n_ancilla=0 only")
+        if n_qubits > 54:
+            raise ValueError("aphrodite supports at most 54 qubits")
+        gates = connectivity_gates(aphrodite_connectivity(), n_qubits)
+        n_one = n_qubits
+        n_two = len(gates) - n_one
+        desc = (
+            f"Qubits: {n_qubits}\n"
+            f"IQM Emerald / Aphrodite topology: {len(gates)} parameters\n"
             f"one_qubit={n_one}, two_qubit={n_two}"
         )
     elif topology == 'physical_qpu':

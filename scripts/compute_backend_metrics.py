@@ -18,7 +18,7 @@ logger = logging.getLogger(__name__)
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from src.circuit_artifacts import restore_circuit_artifact, execute_circuit_native
-from src.utils import compute_kl_divergence, compute_mmd, compute_tvd, compute_jsd, compute_precision_recall_f1
+from src.core.metrics import compute_kl_divergence, compute_mmd, compute_tvd, compute_jsd, compute_precision_recall_f1
 
 try:
     import matplotlib
@@ -99,6 +99,10 @@ def plot_common_metrics(ground_truth: np.ndarray, methods: list[tuple[str, np.nd
         return
     n_qubits = ground_truth.shape[1]
     n_states = 2 ** n_qubits
+
+    if n_qubits >= 30:
+        logger.info('  Skipping common_metrics plot (n_qubits=%d >= 30, state space too large)', n_qubits)
+        return
 
     def _samples_to_sorted_probs(s):
         if s is None or len(s) == 0:

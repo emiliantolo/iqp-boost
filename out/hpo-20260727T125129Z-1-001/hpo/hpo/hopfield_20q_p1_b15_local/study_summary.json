@@ -1,0 +1,202 @@
+{
+  "study_name": "hopfield_20q_p1_b15_local",
+  "best_trial": 156,
+  "objective_metric": "tvd_exact",
+  "best_value": 0.2565531621524386,
+  "best_params": {
+    "learning_rate": 0.0013710841025307246,
+    "dynamic_is": true,
+    "dynamic_is_beta": 0.010000000000000004,
+    "lambda_schedule.gamma": 0.011873679502121948,
+    "lambda_schedule.tau": 10.0,
+    "sigma.n_sigmas": 3,
+    "sigma.bodyness_raw_0": 0.22452461774203847,
+    "sigma.bodyness_raw_1": 0.45870407030536253,
+    "sigma.bodyness_raw_2": 0.8738631851563182
+  },
+  "best_user_attrs": {
+    "sampled_config": {
+      "learning_rate": 0.0013710841025307246,
+      "dynamic_is": true,
+      "dynamic_is_beta": 0.010000000000000004,
+      "lambda_schedule.gamma": 0.011873679502121948,
+      "lambda_schedule.tau": 10.0,
+      "sigma.n_sigmas": 3,
+      "sigma.bodyness_targets": [
+        1.9369575535490462,
+        4.93570604995432,
+        9.092724385000437
+      ],
+      "sigma.values": [
+        1.523943636245029,
+        0.8572595037744408,
+        0.4564455357312212
+      ]
+    },
+    "final_stats": {
+      "mmd": 0.0018709053595860798,
+      "kl": 8.810937494436029,
+      "jsd": 0.5696999994410957,
+      "tvd": 0.5321489918575483,
+      "validity": NaN,
+      "coverage": NaN,
+      "precision": NaN,
+      "recall": NaN,
+      "support_match": NaN,
+      "f_score": NaN,
+      "corr_fro": 2.373660236985964,
+      "kl_exact": 0.22911661150790968,
+      "jsd_exact": 0.24814709631718077,
+      "tvd_exact": 0.2565531621524386
+    },
+    "output_dir": "out/hpo/hopfield_20q_p1_b15_local/trials/trial_0156",
+    "model_path": "out/hpo/hopfield_20q_p1_b15_local/trials/trial_0156/ensemble.npz",
+    "n_models_accepted": 10,
+    "weights": [
+      0.9926767571733756,
+      0.0010726783912098615,
+      0.0009842624266590504,
+      0.0009093805240612909,
+      0.0008451415537671526,
+      0.0007894236744294467,
+      0.0007406343231889698,
+      0.000697554806660763,
+      0.0006592366265362514,
+      0.0006249305001116816
+    ],
+    "ensemble_fcfw_weights": [
+      0.9999999999999998,
+      0.0,
+      0.0,
+      2.7061686225238186e-16,
+      6.938893903907227e-18,
+      0.0,
+      2.0816681711721682e-17,
+      2.7755575615628907e-17,
+      0.0,
+      0.0
+    ]
+  },
+  "best_model_path": "out/hpo/hopfield_20q_p1_b15_local/best_model.npz",
+  "best_config_path": "out/hpo/hopfield_20q_p1_b15_local/best_config.json",
+  "config_path": "configs/hpo/hopfield/local/hopfield_20q_p1_b15_local.json",
+  "best_retrains": {
+    "summary_path": "out/hpo/hopfield_20q_p1_b15_local/best_retrains/summary.json",
+    "aggregates": {
+      "final_stats": {
+        "corr_fro": {
+          "mean": 2.9031032285450524,
+          "std": 0.14193114594300557
+        },
+        "jsd": {
+          "mean": 0.5944327614875611,
+          "std": 0.0048014055598902105
+        },
+        "jsd_exact": {
+          "mean": 0.2572521524720115,
+          "std": 0.004284585536312256
+        },
+        "kl": {
+          "mean": 9.217835337188678,
+          "std": 0.10436154036144554
+        },
+        "kl_exact": {
+          "mean": 0.2483648672527562,
+          "std": 0.009869171177936018
+        },
+        "mmd": {
+          "mean": 0.0035350094238917034,
+          "std": 0.00046244059304653343
+        },
+        "tvd": {
+          "mean": 0.5912366957491195,
+          "std": 0.02005858665237576
+        },
+        "tvd_exact": {
+          "mean": 0.28245372299815275,
+          "std": 0.008471617785303132
+        }
+      },
+      "baseline_stats": {
+        "corr_fro": {
+          "mean": 2.9901485008540436,
+          "std": 0.3333911651439443
+        },
+        "jsd": {
+          "mean": 0.5943420501040035,
+          "std": 0.01047207133409623
+        },
+        "jsd_exact": {
+          "mean": 0.2532421176246883,
+          "std": 0.0035852380062133763
+        },
+        "kl": {
+          "mean": 9.209400882793474,
+          "std": 0.224975019567953
+        },
+        "kl_exact": {
+          "mean": 0.2402662532356616,
+          "std": 0.007945170402946856
+        },
+        "mmd": {
+          "mean": 0.00415339320898056,
+          "std": 0.001581977139029427
+        },
+        "training_loss": {
+          "mean": 0.003970196528768417,
+          "std": 0.0007496699866713268
+        },
+        "tvd": {
+          "mean": 0.5855667961068329,
+          "std": 0.020490788610916185
+        },
+        "tvd_exact": {
+          "mean": 0.2773014465054064,
+          "std": 0.007594240013055961
+        }
+      },
+      "ensemble_fcfw_stats": {
+        "corr_fro": {
+          "mean": 2.8729200361390173,
+          "std": 0.19369793207166056
+        },
+        "jsd": {
+          "mean": 0.5933885008045787,
+          "std": 0.005078533463419482
+        },
+        "jsd_exact": {
+          "mean": 0.2548651478986769,
+          "std": 0.004375426985613836
+        },
+        "kl": {
+          "mean": 9.194737827145994,
+          "std": 0.14162025764719924
+        },
+        "kl_exact": {
+          "mean": 0.2440810484128882,
+          "std": 0.0098808690476341
+        },
+        "mmd": {
+          "mean": 0.003543807069460551,
+          "std": 0.00042447220477418276
+        },
+        "tvd": {
+          "mean": 0.5893547444271553,
+          "std": 0.011788806923786102
+        },
+        "tvd_exact": {
+          "mean": 0.2799702485221389,
+          "std": 0.008520999014665846
+        }
+      }
+    },
+    "plots": {
+      "metrics_comparison_pdf": "out/hpo/hopfield_20q_p1_b15_local/plots/metrics_comparison.pdf",
+      "metrics_comparison_png": "out/hpo/hopfield_20q_p1_b15_local/plots/metrics_comparison.png",
+      "metric_trends_pdf": "out/hpo/hopfield_20q_p1_b15_local/plots/metric_trends.pdf",
+      "metric_trends_png": "out/hpo/hopfield_20q_p1_b15_local/plots/metric_trends.png",
+      "weight_distribution_pdf": "out/hpo/hopfield_20q_p1_b15_local/plots/weight_distribution.pdf",
+      "weight_distribution_png": "out/hpo/hopfield_20q_p1_b15_local/plots/weight_distribution.png"
+    }
+  }
+}

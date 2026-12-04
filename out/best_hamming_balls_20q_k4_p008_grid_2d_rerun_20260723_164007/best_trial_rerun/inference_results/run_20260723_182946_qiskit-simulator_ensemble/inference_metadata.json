@@ -1,0 +1,93 @@
+{
+  "artifact_path": "out/best_hamming_balls_20q_k4_p008_grid_2d_rerun_20260723_164007/best_trial_rerun/circuit_artifact.json",
+  "backend": "qiskit-simulator",
+  "mode": "ensemble",
+  "shots": 1024,
+  "n_qubits": 20,
+  "ensemble_models_run": 10,
+  "standalone_run": false,
+  "run_dir": "inference_results/run_20260723_182946_qiskit-simulator_ensemble",
+  "timestamp": "2026-07-23T18:29:51.209475",
+  "shot_results": [
+    {
+      "sample_name": "ensemble_model_0",
+      "shots_file": "run_20260723_182946_qiskit-simulator_ensemble/ensemble_model_0_shots_20260723_182951.npy",
+      "num_shots": 1024,
+      "timestamp": "20260723_182951",
+      "model_index": 0,
+      "kind": "ensemble"
+    },
+    {
+      "sample_name": "ensemble_model_1",
+      "shots_file": "run_20260723_182946_qiskit-simulator_ensemble/ensemble_model_1_shots_20260723_182951.npy",
+      "num_shots": 1024,
+      "timestamp": "20260723_182951",
+      "model_index": 1,
+      "kind": "ensemble"
+    },
+    {
+      "sample_name": "ensemble_model_2",
+      "shots_file": "run_20260723_182946_qiskit-simulator_ensemble/ensemble_model_2_shots_20260723_182951.npy",
+      "num_shots": 1024,
+      "timestamp": "20260723_182951",
+      "model_index": 2,
+      "kind": "ensemble"
+    },
+    {
+      "sample_name": "ensemble_model_3",
+      "shots_file": "run_20260723_182946_qiskit-simulator_ensemble/ensemble_model_3_shots_20260723_182951.npy",
+      "num_shots": 1024,
+      "timestamp": "20260723_182951",
+      "model_index": 3,
+      "kind": "ensemble"
+    },
+    {
+      "sample_name": "ensemble_model_4",
+      "shots_file": "run_20260723_182946_qiskit-simulator_ensemble/ensemble_model_4_shots_20260723_182951.npy",
+      "num_shots": 1024,
+      "timestamp": "20260723_182951",
+      "model_index": 4,
+      "kind": "ensemble"
+    },
+    {
+      "sample_name": "ensemble_model_5",
+      "shots_file": "run_20260723_182946_qiskit-simulator_ensemble/ensemble_model_5_shots_20260723_182951.npy",
+      "num_shots": 1024,
+      "timestamp": "20260723_182951",
+      "model_index": 5,
+      "kind": "ensemble"
+    },
+    {
+      "sample_name": "ensemble_model_6",
+      "shots_file": "run_20260723_182946_qiskit-simulator_ensemble/ensemble_model_6_shots_20260723_182951.npy",
+      "num_shots": 1024,
+      "timestamp": "20260723_182951",
+      "model_index": 6,
+      "kind": "ensemble"
+    },
+    {
+      "sample_name": "ensemble_model_7",
+      "shots_file": "run_20260723_182946_qiskit-simulator_ensemble/ensemble_model_7_shots_20260723_182951.npy",
+      "num_shots": 1024,
+      "timestamp": "20260723_182951",
+      "model_index": 7,
+      "kind": "ensemble"
+    },
+    {
+      "sample_name": "ensemble_model_8",
+      "shots_file": "run_20260723_182946_qiskit-simulator_ensemble/ensemble_model_8_shots_20260723_182951.npy",
+      "num_shots": 1024,
+      "timestamp": "20260723_182951",
+      "model_index": 8,
+      "kind": "ensemble"
+    },
+    {
+      "sample_name": "ensemble_model_9",
+      "shots_file": "run_20260723_182946_qiskit-simulator_ensemble/ensemble_model_9_shots_20260723_182951.npy",
+      "num_shots": 1024,
+      "timestamp": "20260723_182951",
+      "model_index": 9,
+      "kind": "ensemble"
+    }
+  ]
+}

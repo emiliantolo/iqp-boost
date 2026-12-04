@@ -1,0 +1,9 @@
+{
+  "dataset_key": "hamming_balls",
+  "dataset_params": {
+    "n_qubits": 54,
+    "K": 4,
+    "p": 0.08,
+    "pattern_seed": 0
+  }
+}

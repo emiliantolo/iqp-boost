@@ -1,0 +1,61 @@
+{
+  "seed_index": 0,
+  "seed": 0,
+  "run_dir": "out/hpo/mnist_100q_10class/best_retrains/seed_000",
+  "model_path": "out/hpo/mnist_100q_10class/best_retrains/seed_000/ensemble.npz",
+  "final_stats": {
+    "mmd": 0.0011696396864217169,
+    "test_mmd": 0.0013855376977223372,
+    "test_mmd_fcfw": 0.0010934964018461217
+  },
+  "baseline_stats": {
+    "mmd": 0.002145989594761556,
+    "training_loss": 0.002145989594761556
+  },
+  "ensemble_fcfw_stats": {
+    "mmd": 0.000989479799970269,
+    "kl": NaN,
+    "jsd": NaN,
+    "tvd": NaN,
+    "validity": NaN,
+    "coverage": NaN,
+    "precision": NaN,
+    "recall": NaN,
+    "support_match": NaN,
+    "f_score": NaN,
+    "corr_fro": NaN
+  },
+  "n_models_accepted": 10,
+  "weights": [
+    0.6962185118698615,
+    0.05361958311339575,
+    0.04478322404115636,
+    0.038756254345368064,
+    0.03434856792063392,
+    0.030966234486467483,
+    0.028277655460344747,
+    0.026082202976225786,
+    0.02425091061324694,
+    0.022696855173299425
+  ],
+  "ensemble_fcfw_weights": [
+    0.5152391631378701,
+    0.055578251034458494,
+    0.0792758969805261,
+    0.07277217538398503,
+    0.06473281992902516,
+    0.05972819464551876,
+    0.04089041218220547,
+    0.04573009128858282,
+    0.03673344433632044,
+    0.029319551081507703
+  ],
+  "artifacts": {
+    "ensemble": "out/hpo/mnist_100q_10class/best_retrains/seed_000/ensemble.npz",
+    "baseline_artifacts": "out/hpo/mnist_100q_10class/best_retrains/seed_000/baseline_artifacts.npz",
+    "data_only_ensemble": null,
+    "samples": null,
+    "results_csv": "out/hpo/mnist_100q_10class/best_retrains/seed_000/results.csv",
+    "config": "out/hpo/mnist_100q_10class/best_retrains/seed_000/config.json"
+  }
+}

@@ -23,8 +23,7 @@ logger = logging.getLogger(__name__)
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from src.circuit_artifacts import restore_circuit_artifact, execute_circuit_native
-from src.utils import compute_hamming_matrix
-from src.benchmark_metrics import compute_hamming_balls_recall_distance
+from src.core.metrics import compute_hamming_matrix
 
 try:
     import matplotlib
@@ -349,7 +348,7 @@ def compute_hamming_balls_metrics(centers: np.ndarray, samples: np.ndarray,
     """Recall distance + coverage (fraction of samples below *analytical_threshold*)."""
     if len(samples) == 0 or len(centers) == 0:
         return {"recall_distance": float("nan"), "coverage": float("nan")}
-    recall_dist = compute_hamming_balls_recall_distance(centers, samples)
+    recall_dist = float(compute_hamming_matrix(samples, centers).min(axis=1).mean())
     m = {"recall_distance": float(recall_dist)}
     if analytical_threshold is not None:
         dists = compute_hamming_matrix(samples, centers).min(axis=1)

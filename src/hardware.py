@@ -114,6 +114,73 @@ def aachen_connectivity():
     
     return connectivity
 
+def aphrodite_connectivity():
+    """
+    IQM Emerald / Aphrodite 54-qubit square-lattice connectivity.
+    
+    Returns:
+        Dictionary where keys are qubit indices and values are lists of connected qubit indices.
+    """
+    connectivity = {i: [] for i in range(54)}
+
+    connections = [
+        (0, 1), (0, 4),
+        (1, 5),
+        (2, 3), (2, 8),
+        (3, 4), (3, 9),
+        (4, 5), (4, 10),
+        (5, 6), (5, 11),
+        (6, 12),
+        (7, 8), (7, 15),
+        (8, 9), (8, 16),
+        (9, 10), (9, 17),
+        (10, 11), (10, 18),
+        (11, 12), (11, 19),
+        (12, 13), (12, 20),
+        (13, 21),
+        (14, 15), (14, 22),
+        (15, 16), (15, 23),
+        (16, 17), (16, 24),
+        (17, 18), (17, 25),
+        (18, 19), (18, 26),
+        (19, 20), (19, 27),
+        (20, 21), (20, 28),
+        (21, 29),
+        (22, 23),
+        (23, 24), (23, 31),
+        (24, 25), (24, 32),
+        (25, 26), (25, 33),
+        (26, 27), (26, 34),
+        (27, 28), (27, 35),
+        (28, 29), (28, 36),
+        (29, 30), (29, 37),
+        (30, 38),
+        (31, 32), (31, 39),
+        (32, 33), (32, 40),
+        (33, 34), (33, 41),
+        (34, 35), (34, 42),
+        (35, 36), (35, 43),
+        (36, 37), (36, 44),
+        (37, 38), (37, 45),
+        (39, 40),
+        (40, 41), (40, 46),
+        (41, 42), (41, 47),
+        (42, 43), (42, 48),
+        (43, 44), (43, 49),
+        (44, 45), (44, 50),
+        (46, 47),
+        (47, 48), (47, 51),
+        (48, 49), (48, 52),
+        (49, 50), (49, 53),
+        (51, 52),
+        (52, 53),
+    ]
+
+    for q1, q2 in connections:
+        connectivity[q1].append(q2)
+        connectivity[q2].append(q1)
+    return connectivity
+
 def efficient_connectivity_gates(connectivity_graph, num_positions):
     """
     Generates a gate list efficiently based on connectivity.
@@ -164,8 +231,16 @@ def efficient_connectivity_gates(connectivity_graph, num_positions):
 
     return single_qubit_gates + two_qubit_gates
 
-def create_circuit(num_qubits: int) -> iqp.IqpSimulator:
-    """Creates an IQP circuit simulator with a fixed connectivity."""
-    grid_conn = aachen_connectivity()
+def create_circuit(num_qubits: int, topology: str = 'aachen_heavy_hex') -> iqp.IqpSimulator:
+    """Creates an IQP circuit simulator with a fixed connectivity.
+    
+    Args:
+        num_qubits: Number of qubits.
+        topology: 'aachen_heavy_hex' (156 qubits) or 'aphrodite' (54 qubits).
+    """
+    if topology == 'aphrodite':
+        grid_conn = aphrodite_connectivity()
+    else:
+        grid_conn = aachen_connectivity()
     gates = efficient_connectivity_gates(grid_conn, num_qubits)
     return iqp.IqpSimulator(num_qubits, gates)

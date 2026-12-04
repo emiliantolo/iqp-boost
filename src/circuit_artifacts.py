@@ -278,6 +278,91 @@ def execute_circuit_native(
     return np.asarray(samples, dtype=np.int8)
 
 
+def execute_circuit_pennylane(
+    gates: list[list[list[int]]],
+    params: np.ndarray,
+    n_qubits: int,
+    shots: int = 1024,
+    wires: Optional[list] = None,
+    seed: Optional[int] = None,
+    device: str = "default.qubit",
+    iqm_backend = None,
+) -> np.ndarray:
+    """Execute an IQP circuit using PennyLane (local simulator or IQM QPU).
+
+    The circuit structure is: H^{⊗n} → ∏_j MultiRZ(2θ_j, wires=G_j) → H^{⊗n} → measure.
+
+    Args:
+        gates: Gate list from IqpSimulator, each entry is [[q0, q1, ...]] (one generator).
+        params: Parameter array, one θ per gate.
+        n_qubits: Total number of qubits.
+        shots: Number of samples.
+        wires: Optional visible qubit indices for read-out (subset of range(n_qubits)).
+        seed: Random seed.
+        device: PennyLane device name for local simulation.
+        iqm_backend: Optional Qiskit backend object for IQM QPU execution.
+
+    Returns:
+        Sample array of shape (shots, len(wires or n_qubits)), dtype int8.
+    """
+    if not HAS_PENNYLANE:
+        raise ImportError("pennylane is required for execute_circuit_pennylane")
+
+    if seed is not None:
+        np.random.seed(seed)
+
+    read_wires = wires if wires is not None else list(range(n_qubits))
+
+    if iqm_backend is not None:
+        dev = qml.device("qiskit.remote", wires=n_qubits, backend=iqm_backend)
+
+        @qml.qnode(dev)
+        def _circuit(p: np.ndarray) -> dict:
+            for q in range(n_qubits):
+                qml.Hadamard(wires=q)
+            for theta, gate in zip(p, gates):
+                for gen in gate:
+                    qml.MultiRZ(2.0 * float(theta), wires=[int(q) for q in gen])
+            for q in range(n_qubits):
+                qml.Hadamard(wires=q)
+            return qml.counts(wires=read_wires)
+
+        counts = _circuit(params)
+        # Convert counts {string_or_tuple: count} to sample array
+        sample_list = []
+        for bits_key, count in counts.items():
+            if isinstance(bits_key, str):
+                bits = np.array([int(b) for b in bits_key], dtype=np.int8)
+            else:
+                bits = np.array(bits_key, dtype=np.int8)
+            sample_list.append(np.tile(bits, (count, 1)))
+        samples = np.vstack(sample_list) if sample_list else np.empty((0, len(read_wires)), dtype=np.int8)
+        if len(samples) < shots:
+            rng = np.random.default_rng(seed)
+            extra = rng.integers(0, 2, size=(shots - len(samples), len(read_wires)), dtype=np.int8)
+            samples = np.vstack([samples, extra])
+        else:
+            samples = samples[:shots]
+
+    else:
+        dev = qml.device(device, wires=n_qubits, shots=shots)
+
+        @qml.qnode(dev)
+        def _circuit(p: np.ndarray) -> np.ndarray:
+            for q in range(n_qubits):
+                qml.Hadamard(wires=q)
+            for theta, gate in zip(p, gates):
+                for gen in gate:
+                    qml.MultiRZ(2.0 * float(theta), wires=[int(q) for q in gen])
+            for q in range(n_qubits):
+                qml.Hadamard(wires=q)
+            return qml.sample(wires=read_wires)
+
+        samples = _circuit(params)
+
+    return np.asarray(samples, dtype=np.int8)
+
+
 def execute_circuit_ensemble_mixture(
     circuit,
     ensemble_models: list[np.ndarray],

@@ -1,0 +1,202 @@
+{
+  "study_name": "hopfield_20q_p2_b20_heavy_hex",
+  "best_trial": 153,
+  "objective_metric": "tvd_exact",
+  "best_value": 0.18416448466984292,
+  "best_params": {
+    "learning_rate": 0.006364061117348719,
+    "dynamic_is": true,
+    "dynamic_is_beta": 0.034958395024822654,
+    "lambda_schedule.gamma": 0.9999999999999991,
+    "lambda_schedule.tau": 0.06424204711014483,
+    "sigma.n_sigmas": 3,
+    "sigma.bodyness_raw_0": 0.4197576270648361,
+    "sigma.bodyness_raw_1": 0.6648510977625316,
+    "sigma.bodyness_raw_2": 0.8626743360369593
+  },
+  "best_user_attrs": {
+    "sampled_config": {
+      "learning_rate": 0.006364061117348719,
+      "dynamic_is": true,
+      "dynamic_is_beta": 0.034958395024822654,
+      "lambda_schedule.gamma": 0.9999999999999991,
+      "lambda_schedule.tau": 0.06424204711014483,
+      "sigma.n_sigmas": 3,
+      "sigma.bodyness_targets": [
+        3.1864488132149513,
+        6.255047025680202,
+        9.02111575063654
+      ],
+      "sigma.values": [
+        1.141576846051213,
+        0.7134940175277256,
+        0.46384594480640673
+      ]
+    },
+    "final_stats": {
+      "mmd": 0.00011856108903884888,
+      "kl": 4.388722225508394,
+      "jsd": 0.357104975607103,
+      "tvd": 0.27173148653377494,
+      "validity": NaN,
+      "coverage": NaN,
+      "precision": NaN,
+      "recall": NaN,
+      "support_match": NaN,
+      "f_score": NaN,
+      "corr_fro": 0.8078942113107002,
+      "kl_exact": 0.27497656568627143,
+      "jsd_exact": 0.24022266188789773,
+      "tvd_exact": 0.18416448466984292
+    },
+    "output_dir": "out/hpo/hopfield_20q_p2_b20_heavy_hex/trials/trial_0153",
+    "model_path": "out/hpo/hopfield_20q_p2_b20_heavy_hex/trials/trial_0153/ensemble.npz",
+    "n_models_accepted": 10,
+    "weights": [
+      0.007087415227468193,
+      0.1103236205302815,
+      0.11032362053028141,
+      0.11032362053028136,
+      0.11032362053028132,
+      0.11032362053028129,
+      0.11032362053028126,
+      0.11032362053028126,
+      0.11032362053028123,
+      0.11032362053028122
+    ],
+    "ensemble_fcfw_weights": [
+      0.046953548979297856,
+      0.0456211068891278,
+      0.09417399899493203,
+      0.06110723120169271,
+      0.04238759584449944,
+      0.14858654840667523,
+      0.10087982673618118,
+      0.16014025530410125,
+      0.17782314637949845,
+      0.12232674126399402
+    ]
+  },
+  "best_model_path": "out/hpo/hopfield_20q_p2_b20_heavy_hex/best_model.npz",
+  "best_config_path": "out/hpo/hopfield_20q_p2_b20_heavy_hex/best_config.json",
+  "config_path": "configs/hpo/hopfield/heavy_hex/hopfield_20q_p2_b20_heavy_hex.json",
+  "best_retrains": {
+    "summary_path": "out/hpo/hopfield_20q_p2_b20_heavy_hex/best_retrains/summary.json",
+    "aggregates": {
+      "final_stats": {
+        "corr_fro": {
+          "mean": 1.4905561083364742,
+          "std": 0.28193893106862333
+        },
+        "jsd": {
+          "mean": 0.3904847061760038,
+          "std": 0.019481823302681334
+        },
+        "jsd_exact": {
+          "mean": 0.2941039847913589,
+          "std": 0.011415326066992935
+        },
+        "kl": {
+          "mean": 4.72674429880056,
+          "std": 0.4660460040641076
+        },
+        "kl_exact": {
+          "mean": 0.4450204752717996,
+          "std": 0.027730829609206562
+        },
+        "mmd": {
+          "mean": 0.0032934645811716714,
+          "std": 0.001912745967163377
+        },
+        "tvd": {
+          "mean": 0.33033234734064304,
+          "std": 0.02654179855154269
+        },
+        "tvd_exact": {
+          "mean": 0.23944750460818895,
+          "std": 0.025702956465526408
+        }
+      },
+      "baseline_stats": {
+        "corr_fro": {
+          "mean": 12.329483476435232,
+          "std": 0.043359030550649866
+        },
+        "jsd": {
+          "mean": 0.7365332090463333,
+          "std": 0.0038409792822183494
+        },
+        "jsd_exact": {
+          "mean": 0.6972974878972251,
+          "std": 0.002953514012735311
+        },
+        "kl": {
+          "mean": 15.959122491651202,
+          "std": 0.3955593346574474
+        },
+        "kl_exact": {
+          "mean": 9.573669267088928,
+          "std": 0.25934822695027937
+        },
+        "mmd": {
+          "mean": 0.06839037860433261,
+          "std": 0.002412859622953035
+        },
+        "training_loss": {
+          "mean": 0.06691401285855901,
+          "std": 0.0021694473790189756
+        },
+        "tvd": {
+          "mean": 0.8653337375313774,
+          "std": 0.005642374631442596
+        },
+        "tvd_exact": {
+          "mean": 0.8135044145240269,
+          "std": 0.004126913689522869
+        }
+      },
+      "ensemble_fcfw_stats": {
+        "corr_fro": {
+          "mean": 0.6993613962569311,
+          "std": 0.19057212186256312
+        },
+        "jsd": {
+          "mean": 0.35344602737354924,
+          "std": 0.018048980180088124
+        },
+        "jsd_exact": {
+          "mean": 0.2580700151366728,
+          "std": 0.01751013906197832
+        },
+        "kl": {
+          "mean": 4.592003908523686,
+          "std": 0.3099490931184403
+        },
+        "kl_exact": {
+          "mean": 0.4168558636232646,
+          "std": 0.04491080310218482
+        },
+        "mmd": {
+          "mean": -1.7230212688446044e-05,
+          "std": 0.0005116030734539833
+        },
+        "tvd": {
+          "mean": 0.28301515984904535,
+          "std": 0.017790297267396653
+        },
+        "tvd_exact": {
+          "mean": 0.20315199476014226,
+          "std": 0.023742051282872472
+        }
+      }
+    },
+    "plots": {
+      "metrics_comparison_pdf": "out/hpo/hopfield_20q_p2_b20_heavy_hex/plots/metrics_comparison.pdf",
+      "metrics_comparison_png": "out/hpo/hopfield_20q_p2_b20_heavy_hex/plots/metrics_comparison.png",
+      "metric_trends_pdf": "out/hpo/hopfield_20q_p2_b20_heavy_hex/plots/metric_trends.pdf",
+      "metric_trends_png": "out/hpo/hopfield_20q_p2_b20_heavy_hex/plots/metric_trends.png",
+      "weight_distribution_pdf": "out/hpo/hopfield_20q_p2_b20_heavy_hex/plots/weight_distribution.pdf",
+      "weight_distribution_png": "out/hpo/hopfield_20q_p2_b20_heavy_hex/plots/weight_distribution.png"
+    }
+  }
+}
