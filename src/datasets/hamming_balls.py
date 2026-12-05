@@ -36,13 +36,13 @@ class HammingBallsDataset(BinaryDataset):
         self.probs = self._compute_exact_probs() if self._exact_mode else None
 
     def _compute_exact_probs(self) -> np.ndarray:
-        total = 2**self.n_qubits
-        indices = np.arange(total, dtype=np.int64)[:, None]
-        bit_shifts = np.arange(self.n_qubits, dtype=np.int64)
-        all_bits = ((indices >> bit_shifts) & 1).astype(np.int8)
-        d = np.sum(all_bits[:, None, :] != self.centers[None, :, :], axis=2)
-        probs_per_center = (self.p ** d) * ((1.0 - self.p) ** (self.n_qubits - d))
-        probs = probs_per_center.mean(axis=1)
+        n = self.n_qubits
+        indices = np.arange(2**n, dtype=np.uint32 if n <= 32 else np.uint64)
+        by_distance = self.p ** np.arange(n + 1) * (1.0 - self.p) ** (n - np.arange(n + 1))
+        probs = np.zeros(2**n, dtype=np.float64)
+        for center in self.centers:
+            center_index = indices.dtype.type(int(center @ (1 << np.arange(n, dtype=np.int64))))
+            probs += by_distance[np.bitwise_count(indices ^ center_index)]
         return probs / probs.sum()
 
     def _generate_samples(self, n_samples: int, seed: int = 0) -> np.ndarray:

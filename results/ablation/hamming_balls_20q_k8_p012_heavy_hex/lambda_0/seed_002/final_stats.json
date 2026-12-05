@@ -1,0 +1,72 @@
+{
+  "seed_index": 2,
+  "seed": 2,
+  "run_dir": "/Users/uribagi/Documents/GitHub/iqp-boost-publication/experiments/ablation_residual/runs/hamming_balls_20q_k8_p012_heavy_hex/lambda_0/seed_002",
+  "model_path": "/Users/uribagi/Documents/GitHub/iqp-boost-publication/experiments/ablation_residual/runs/hamming_balls_20q_k8_p012_heavy_hex/lambda_0/seed_002/ensemble.npz",
+  "final_stats": {
+    "mmd": 0.0028854725533165038,
+    "kl": 20.014470921128314,
+    "jsd": 0.8198585807198192,
+    "tvd": 0.9850430259335232,
+    "validity": NaN,
+    "coverage": NaN,
+    "precision": NaN,
+    "recall": NaN,
+    "support_match": NaN,
+    "f_score": NaN,
+    "corr_fro": 3.6847173092111176,
+    "kl_exact": 3.4144480080740056,
+    "jsd_exact": 0.6597238701574359,
+    "tvd_exact": 0.7832889956103349
+  },
+  "baseline_stats": null,
+  "ensemble_fcfw_stats": {
+    "mmd": 0.002823891642037779,
+    "kl": 20.029568580267796,
+    "jsd": 0.818135236528485,
+    "tvd": 0.9804996435215083,
+    "validity": NaN,
+    "coverage": NaN,
+    "precision": NaN,
+    "recall": NaN,
+    "support_match": NaN,
+    "f_score": NaN,
+    "corr_fro": 3.4792177283268755,
+    "kl_exact": 3.6659847632023976,
+    "jsd_exact": 0.6537493444513285,
+    "tvd_exact": 0.7732922354275423
+  },
+  "n_models_accepted": 10,
+  "weights": [
+    0.16691574946628931,
+    0.16090795640640446,
+    0.12014018816856081,
+    0.10134892740248914,
+    0.0898839539069216,
+    0.08191999557630068,
+    0.0759547194186363,
+    0.07126015080231501,
+    0.0674342549806524,
+    0.06423410387143014
+  ],
+  "ensemble_fcfw_weights": [
+    0.0,
+    1.3242696332683e-17,
+    0.635007336714988,
+    1.6069419179071158e-16,
+    2.231113801744604e-16,
+    9.461898115584487e-17,
+    1.8291148212865386e-17,
+    0.0,
+    1.9191921435829408e-16,
+    0.3649926632850114
+  ],
+  "artifacts": {
+    "ensemble": "/Users/uribagi/Documents/GitHub/iqp-boost-publication/experiments/ablation_residual/runs/hamming_balls_20q_k8_p012_heavy_hex/lambda_0/seed_002/ensemble.npz",
+    "baseline_artifacts": "/Users/uribagi/Documents/GitHub/iqp-boost-publication/experiments/ablation_residual/runs/hamming_balls_20q_k8_p012_heavy_hex/lambda_0/seed_002/baseline_artifacts.npz",
+    "data_only_ensemble": null,
+    "samples": "/Users/uribagi/Documents/GitHub/iqp-boost-publication/experiments/ablation_residual/runs/hamming_balls_20q_k8_p012_heavy_hex/lambda_0/seed_002/samples.npz",
+    "results_csv": "/Users/uribagi/Documents/GitHub/iqp-boost-publication/experiments/ablation_residual/runs/hamming_balls_20q_k8_p012_heavy_hex/lambda_0/seed_002/results.csv",
+    "config": "/Users/uribagi/Documents/GitHub/iqp-boost-publication/experiments/ablation_residual/runs/hamming_balls_20q_k8_p012_heavy_hex/lambda_0/seed_002/config.json"
+  }
+}

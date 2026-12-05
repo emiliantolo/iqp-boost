@@ -121,12 +121,34 @@ def marginalize_probs_to_wires(probs: np.ndarray, n_qubits: int, wires: list[int
 def reorder_probs_to_sample_indexing(probs: np.ndarray, n_qubits: int) -> np.ndarray:
     """Convert lexicographic circuit probabilities to little-endian sample indices."""
     p = np.asarray(probs, dtype=np.float64)
-    indices = np.arange(len(p), dtype=np.int64)
-    bits = ((indices[:, None] >> np.arange(n_qubits, dtype=np.int64)) & 1).astype(np.int8)
-    reversed_indices = np.sum(bits[:, ::-1] * (2 ** np.arange(n_qubits, dtype=np.int64)), axis=1)
-    out = np.empty_like(p)
-    out[reversed_indices] = p
-    return out
+    return p.reshape([2] * n_qubits).transpose(range(n_qubits - 1, -1, -1)).ravel()
+
+
+def iqp_exact_probs(circuit, params) -> np.ndarray:
+    """Exact output distribution of an IQP circuit in little-endian sample indexing.
+
+    The circuit is H^n exp(-i sum_j theta_j Z_{g_j}) H^n, so the amplitude of x is the Walsh-Hadamard
+    transform of exp(i phi(z)) / 2^n with phi(z) = -sum_j theta_j (-1)^{g_j . z}. Bit i of an index is
+    qubit i. Memory and time are O(2^n) and O(n 2^n), against a gate-by-gate statevector simulation.
+    """
+    n = circuit.n_qubits
+    idx = np.arange(2**n, dtype=np.uint32 if n <= 32 else np.uint64)
+    phase = np.zeros(2**n, dtype=np.float64)
+    for theta, gate in zip(np.asarray(params, dtype=np.float64), circuit.gates):
+        for gen in gate:
+            mask = idx.dtype.type(sum(1 << int(q) for q in gen))
+            phase -= theta
+            phase[(np.bitwise_count(idx & mask) & 1).astype(bool)] += 2.0 * theta
+    del idx
+    amp = np.exp(1j * phase)
+    del phase
+    for k in range(n):
+        view = amp.reshape(-1, 2, 2**k)
+        upper = view[:, 0, :].copy()
+        view[:, 0, :] += view[:, 1, :]
+        view[:, 1, :] = upper - view[:, 1, :]
+    probs = np.abs(amp) ** 2
+    return probs / probs.sum()
 
 
 def compute_ensemble_training_mmd(ensemble, ground_truth: np.ndarray) -> float:
@@ -259,7 +281,7 @@ def _safe_model_probs(circuit, params, wires: list | None, cfg: dict, prechecked
     if not prechecked and not _can_compute_exact_probs(circuit, cfg):
         return None
     try:
-        probs = np.asarray(circuit.probs(params), dtype=np.float64)
+        probs = iqp_exact_probs(circuit, params)
     except Exception as exc:
         _warn_exact(f"failed to compute circuit probabilities: {exc}")
         return None
@@ -275,7 +297,6 @@ def _safe_model_probs(circuit, params, wires: list | None, cfg: dict, prechecked
     if len(probs) != 2 ** n_qubits:
         _warn_exact("circuit probability vector length is not 2**n_qubits")
         return None
-    probs = reorder_probs_to_sample_indexing(probs, n_qubits)
     probs = marginalize_probs_to_wires(probs, n_qubits, wires)
     probs = probs / probs.sum()
     return probs

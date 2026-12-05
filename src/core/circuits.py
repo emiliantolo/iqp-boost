@@ -38,8 +38,10 @@ def compute_lambda_schedule(step: int, schedule: dict | None) -> float:
     Args:
         step: Current boosting step index (1-based; model 0 is not scheduled).
         schedule: Dict with keys:
-            type  - 'frank_wolfe' (default)
+            type  - 'frank_wolfe' (default) or 'constant'
             gamma, tau - step-size parameters, lambda = 1 - min(1, gamma / (step + tau))
+            value - lambda for 'constant' (ablation); the mixing weight alpha
+                    still follows gamma and tau
 
     Returns:
         float: lambda_dual for this step, clamped to [0, 1].
@@ -54,8 +56,10 @@ def compute_lambda_schedule(step: int, schedule: dict | None) -> float:
         tau = float(schedule.get('tau', 2.0))
         alpha = min(1.0, gamma / (step + tau))
         value = 1.0 - alpha
+    elif kind == 'constant':
+        value = float(schedule['value'])
     else:
-        raise ValueError(f"Unknown lambda schedule type: '{kind}'. Use 'frank_wolfe'.")
+        raise ValueError(f"Unknown lambda schedule type: '{kind}'. Use 'frank_wolfe' or 'constant'.")
 
     return float(np.clip(value, 0.0, 1.0))
 

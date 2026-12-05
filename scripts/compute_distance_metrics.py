@@ -108,6 +108,7 @@ def _combine_by_weights(pools, weights, total, seed=None):
 def compute_metrics(
     circuit, ensembles, train_samples, spec, n_qubits, sim_pools, qpu_pools, can_exact,
     seed: int = DEFAULT_SEED,
+    baseline_seed: int = 42,
 ):
     centers = _get_centers(spec)
     std_weights = ensembles["weights"]
@@ -152,7 +153,7 @@ def compute_metrics(
 
             if model_name == "model0":
                 n_draw = min(n_train, len(pools[model_idx]))
-                idx = np.random.default_rng(42).choice(len(pools[model_idx]), size=n_draw, replace=False)
+                idx = np.random.default_rng(baseline_seed).choice(len(pools[model_idx]), size=n_draw, replace=False)
                 samples = pools[model_idx][idx]
             else:
                 samples = _combine_by_weights(pools, weights, n_train, seed=seed)
@@ -196,6 +197,11 @@ def main():
         help=f"Random seed for ensemble/FCFW resampling (default: {DEFAULT_SEED}). "
              "Keep the same seed as scripts/plot_qpu_distance.py.",
     )
+    parser.add_argument(
+        "--n-seeds", type=int, default=1,
+        help="Repeat the resampling with seeds seed..seed+n-1 (also for the Baseline subsample) "
+             "and report mean and standard deviation.",
+    )
     args = parser.parse_args()
 
     all_rows = []
@@ -236,10 +242,19 @@ def main():
         )
 
         print(f"{artifact_path.name} ({n_qubits}q, sim={len(sim_pools)}, qpu={len(qpu_pools)})")
-        rows = compute_metrics(
-            circuit, ensembles, train_samples, spec, n_qubits,
-            sim_pools, qpu_pools, can_exact, seed=args.seed,
-        )
+        if args.n_seeds == 1:
+            rows = compute_metrics(
+                circuit, ensembles, train_samples, spec, n_qubits,
+                sim_pools, qpu_pools, can_exact, seed=args.seed,
+            )
+        else:
+            rows = _mean_sd_rows([
+                compute_metrics(
+                    circuit, ensembles, train_samples, spec, n_qubits,
+                    sim_pools, qpu_pools, can_exact, seed=s, baseline_seed=s,
+                )
+                for s in range(args.seed, args.seed + args.n_seeds)
+            ])
         all_rows.extend(rows)
 
     # Output CSV
@@ -267,6 +282,21 @@ def main():
         print(f"Saved: {args.latex}")
 
 
+def _mean_sd_rows(runs: list[list[dict]]) -> list[dict]:
+    """Combine per-seed rows into 'mean ± sd' strings; values identical across seeds stay as they are."""
+    out = []
+    for rows in zip(*runs):
+        row = dict(rows[0])
+        for key, value in row.items():
+            if key in ("dataset", "K", "p", "model", "backend") or value == "-":
+                continue
+            vals = np.array([float(r[key]) for r in rows])
+            sd = vals.std(ddof=1)
+            row[key] = f"{vals.mean():.3f}" if round(sd, 3) == 0 else f"{vals.mean():.3f} ± {sd:.3f}"
+        out.append(row)
+    return out
+
+
 def _to_latex(rows):
     lines = [
         r"\begin{tabular}{llccccc}",
@@ -286,7 +316,8 @@ def _to_latex(rows):
         fmin = r["center_min_frac"]
         fmax = r["center_max_frac"]
         tvd = r["tvd_distance_dist"]
-        lines.append(f"{ds} & {model} & {backend} & {mean} & {fmin} & {fmax} & {tvd} \\\\")
+        cells = " & ".join(c.replace(" ± ", " $\\pm$ ") for c in (mean, fmin, fmax, tvd))
+        lines.append(f"{ds} & {model} & {backend} & {cells} \\\\")
     lines += [r"\bottomrule", r"\end{tabular}"]
     return "\n".join(lines)
 

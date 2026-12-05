@@ -3,21 +3,17 @@
 import numpy as np
 
 
-def compute_optimal_weights_qp(
+def fcfw_gram(
     all_trs: list,
     trs_data: list[np.ndarray],
     all_corrs: list = None,
     n_samples: int = 1000,
-) -> np.ndarray:
-    """Fully corrective weight optimization via QP."""
-    from scipy.optimize import minimize
+) -> tuple[np.ndarray, np.ndarray]:
+    """Return the component Gram matrix K_mm and data vector k_md of the FCFW QP.
 
+    With all_corrs, the diagonal is the U-statistic estimate of each component's self-term.
+    """
     M = len(all_trs)
-    if M == 0:
-        return np.array([])
-    if M == 1:
-        return np.array([1.0])
-
     n_sigmas = len(trs_data)
 
     K_mm = np.zeros((M, M))
@@ -43,8 +39,26 @@ def compute_optimal_weights_qp(
                     K_mm[i, j] += c_ij
                     K_mm[j, i] += c_ij
 
-    K_mm /= n_sigmas
-    k_md /= n_sigmas
+    return K_mm / n_sigmas, k_md / n_sigmas
+
+
+def compute_optimal_weights_qp(
+    all_trs: list,
+    trs_data: list[np.ndarray],
+    all_corrs: list = None,
+    n_samples: int = 1000,
+    w0: np.ndarray | None = None,
+) -> np.ndarray:
+    """Fully corrective weight optimization via QP, started from w0 (default uniform)."""
+    from scipy.optimize import minimize
+
+    M = len(all_trs)
+    if M == 0:
+        return np.array([])
+    if M == 1:
+        return np.array([1.0])
+
+    K_mm, k_md = fcfw_gram(all_trs, trs_data, all_corrs, n_samples)
 
     def objective(w):
         return w @ K_mm @ w - 2.0 * w @ k_md
@@ -54,7 +68,8 @@ def compute_optimal_weights_qp(
 
     constraints = {'type': 'eq', 'fun': lambda w: np.sum(w) - 1.0, 'jac': lambda w: np.ones(M)}
     bounds = [(0.0, 1.0)] * M
-    w0 = np.ones(M) / M
+    if w0 is None:
+        w0 = np.ones(M) / M
 
     result = minimize(
         objective,

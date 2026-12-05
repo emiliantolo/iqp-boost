@@ -1,6 +1,6 @@
 import pytest
 
-from src.core.circuits import setup_iqp_circuit
+from src.core.circuits import compute_lambda_schedule, setup_iqp_circuit
 
 
 def test_aachen_heavy_hex_builds_single_layer_gates():
@@ -16,3 +16,10 @@ def test_aachen_heavy_hex_builds_single_layer_gates():
 def test_aachen_topology_name_is_not_public_interface():
     with pytest.raises(ValueError, match="Unknown topology: aachen"):
         setup_iqp_circuit(20, topology="aachen")
+
+
+def test_constant_lambda_schedule_ignores_step():
+    schedule = {"type": "constant", "value": 0.0, "gamma": 0.75, "tau": 1.0}
+
+    assert [compute_lambda_schedule(t, schedule) for t in (1, 5, 9)] == [0.0, 0.0, 0.0]
+    assert compute_lambda_schedule(3, {**schedule, "value": 1.0}) == 1.0

@@ -1,0 +1,72 @@
+{
+  "seed_index": 4,
+  "seed": 4,
+  "run_dir": "/Users/uribagi/Documents/GitHub/iqp-boost-publication/experiments/ablation_residual/runs/hopfield_20q_p1_b20_grid_2d/lambda_0/seed_004",
+  "model_path": "/Users/uribagi/Documents/GitHub/iqp-boost-publication/experiments/ablation_residual/runs/hopfield_20q_p1_b20_grid_2d/lambda_0/seed_004/ensemble.npz",
+  "final_stats": {
+    "mmd": 0.11537845432758331,
+    "kl": 14.3227858676378,
+    "jsd": 0.6239831095218572,
+    "tvd": 0.612643434939583,
+    "validity": NaN,
+    "coverage": NaN,
+    "precision": NaN,
+    "recall": NaN,
+    "support_match": NaN,
+    "f_score": NaN,
+    "corr_fro": 16.05428968950851,
+    "kl_exact": 6.89623995639472,
+    "jsd_exact": 0.586809608841741,
+    "tvd_exact": 0.5629682665968265
+  },
+  "baseline_stats": null,
+  "ensemble_fcfw_stats": {
+    "mmd": 0.11283502727746964,
+    "kl": 14.345409768402753,
+    "jsd": 0.6258533219175846,
+    "tvd": 0.6107983350780718,
+    "validity": NaN,
+    "coverage": NaN,
+    "precision": NaN,
+    "recall": NaN,
+    "support_match": NaN,
+    "f_score": NaN,
+    "corr_fro": 14.28623584927341,
+    "kl_exact": 6.398883761323219,
+    "jsd_exact": 0.5876521166189778,
+    "tvd_exact": 0.5558310188274757
+  },
+  "n_models_accepted": 10,
+  "weights": [
+    0.0841868566369841,
+    0.101757015929224,
+    0.101757015929224,
+    0.101757015929224,
+    0.101757015929224,
+    0.101757015929224,
+    0.10175701592922402,
+    0.101757015929224,
+    0.10175701592922398,
+    0.10175701592922401
+  ],
+  "ensemble_fcfw_weights": [
+    7.42530208203613e-17,
+    0.2789502916088838,
+    0.24544408463591125,
+    0.0,
+    0.4756056237552049,
+    2.619585197043983e-17,
+    0.0,
+    1.035982653103255e-18,
+    0.0,
+    1.2927129651903817e-17
+  ],
+  "artifacts": {
+    "ensemble": "/Users/uribagi/Documents/GitHub/iqp-boost-publication/experiments/ablation_residual/runs/hopfield_20q_p1_b20_grid_2d/lambda_0/seed_004/ensemble.npz",
+    "baseline_artifacts": "/Users/uribagi/Documents/GitHub/iqp-boost-publication/experiments/ablation_residual/runs/hopfield_20q_p1_b20_grid_2d/lambda_0/seed_004/baseline_artifacts.npz",
+    "data_only_ensemble": null,
+    "samples": "/Users/uribagi/Documents/GitHub/iqp-boost-publication/experiments/ablation_residual/runs/hopfield_20q_p1_b20_grid_2d/lambda_0/seed_004/samples.npz",
+    "results_csv": "/Users/uribagi/Documents/GitHub/iqp-boost-publication/experiments/ablation_residual/runs/hopfield_20q_p1_b20_grid_2d/lambda_0/seed_004/results.csv",
+    "config": "/Users/uribagi/Documents/GitHub/iqp-boost-publication/experiments/ablation_residual/runs/hopfield_20q_p1_b20_grid_2d/lambda_0/seed_004/config.json"
+  }
+}

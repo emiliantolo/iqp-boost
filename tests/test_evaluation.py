@@ -1,5 +1,6 @@
 import math
 
+import iqpopt as iqp
 import numpy as np
 import pytest
 
@@ -65,14 +66,9 @@ def test_reorder_probs_to_sample_indexing_bit_reverses_circuit_order():
     assert np.array_equal(sample_order, np.array([0.0, 0.4, 0.2, 0.6, 0.1, 0.5, 0.3, 0.7]))
 
 
-def test_evaluation_policy_reorders_exact_probs_before_metrics():
-    class Circuit:
-        n_qubits = 3
-
-        def probs(self, params):
-            probs = np.zeros(8)
-            probs[0b100] = 1.0
-            return probs
+def test_evaluation_policy_returns_exact_probs_in_sample_indexing():
+    # exp(-i pi/2 Z_0) between Hadamards flips qubit 0, i.e. sample [1, 0, 0] = index 0b001
+    circuit = iqp.IqpSimulator(3, [[[0]]])
 
     policy = EvaluationPolicy(
         x_train=np.array([[1, 0, 0]], dtype=np.int8),
@@ -82,10 +78,10 @@ def test_evaluation_policy_reorders_exact_probs_before_metrics():
         exact_metrics={"exact_metrics": {"enabled": True}},
     )
 
-    model_probs = policy.exact_model_probs(Circuit(), np.array([1.0]))
+    model_probs = policy.exact_model_probs(circuit, np.array([np.pi / 2]))
     stats = policy.evaluate_exact_probs(model_probs)
 
-    assert np.array_equal(model_probs, policy.exact_probs)
+    np.testing.assert_allclose(model_probs, policy.exact_probs, atol=1e-12)
     assert np.isclose(stats["tvd_exact"], 0.0)
 
 
@@ -126,12 +122,7 @@ def test_evaluation_policy_final_sampling_flag_matches_config_semantics():
 
 
 def test_evaluation_policy_adds_exact_suffix_metrics_when_enabled():
-    class Circuit:
-        n_qubits = 2
-
-        def probs(self, params):
-            return np.array([0.25, 0.25, 0.25, 0.25])
-
+    circuit = iqp.IqpSimulator(2, [[[0]], [[1]]])  # angle pi/4 on each qubit gives the uniform distribution
     x_train = np.array([[0, 0], [1, 1]], dtype=np.int8)
     samples = np.array([[0, 0], [0, 0]], dtype=np.int8)
     policy = EvaluationPolicy(
@@ -142,7 +133,7 @@ def test_evaluation_policy_adds_exact_suffix_metrics_when_enabled():
         exact_metrics={"exact_metrics": {"enabled": True}},
     )
 
-    model_probs = policy.exact_model_probs(Circuit(), np.array([1.0]))
+    model_probs = policy.exact_model_probs(circuit, np.full(2, np.pi / 4))
     stats = policy.evaluate_samples(samples, model_probs=model_probs)
 
     assert "tvd" in stats

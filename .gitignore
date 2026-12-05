@@ -184,3 +184,7 @@ out/
 out_*/
 .DS_Store
 !results/hpo/*/journal.log
+
+# Per-run logs and training samples (reproducible from data_seed)
+results/**/*.out
+results/**/samples.npz
