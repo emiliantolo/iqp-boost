@@ -94,7 +94,7 @@ uv run python scripts/run_ablation.py --all-sparse --fp32
 
 `--fp32` trains in float32 (iqpopt otherwise enables float64); see `results/ablation/README.md` for which studies used which precision.
 
-Scaling (81 runs; 28 and 30 qubits need about 70 min and 2.9 h per run, and 30 qubits peaks at 87 GB; see `results/scaling/README.md`):
+Scaling (81 runs, of which Fig. 4 uses the 75 at 12-28 qubits; 28 and 30 qubits need about 70 min and 2.9 h per run, and 30 qubits peaks at 87 GB; see `results/scaling/README.md`):
 
 ```bash
 uv run python scripts/run_scaling.py --sizes 12 16 20 24 28 30 --fp32

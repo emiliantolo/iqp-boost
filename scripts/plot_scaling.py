@@ -32,6 +32,7 @@ MODELS = {  # final_stats.json key: label, line style, marker face
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--runs", type=Path, default=ROOT / "results" / "scaling")
+    parser.add_argument("--sizes", type=int, nargs="+", default=[12, 16, 20, 24, 28], help="sizes in the paper figure")
     parser.add_argument("--output", type=Path, default=ROOT / "out" / "paper" / "scaling.pdf")
     args = parser.parse_args()
 
@@ -39,6 +40,8 @@ def main() -> None:
     for path in args.runs.glob("*/n*/seed_*/final_stats.json"):
         stats = json.loads(path.read_text())
         topology, n = path.parts[-4], int(path.parts[-3][1:])
+        if n not in args.sizes:
+            continue
         for model in MODELS:
             tvd[topology, model][n].append(stats[model]["tvd_exact"])
 
