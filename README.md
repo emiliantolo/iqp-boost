@@ -25,16 +25,19 @@ scripts/
   hpo_metrics_table.py      Tables IV-V and Figs. 2-3 from results/hpo
   run_ablation.py           residual-objective ablation: retrains the selected configurations with a fixed lambda
   analyse_ablation.py       Table I from results/ablation
+  run_scaling.py            Fig. 4: retrains the R=4, p=0.08 Bernoulli target at 12-30 qubits with the 20-qubit hyperparameters
+  plot_scaling.py           Fig. 4 from results/scaling
   fcfw_conditioning.py      Appendix F: conditioning and stability of the FCFW quadratic program
   noise_floor.py            Sec. IV D and Appendix F: residual signal against finite-sample noise
   anticoncentration.py      Sec. V D: collision probabilities of the trained circuits
   compute_distance_metrics.py   Table II from the hardware shots
-  plot_qpu_distance.py      Figs. 4-5 from the hardware shots
+  plot_qpu_distance.py      Figs. 5-6 from the hardware shots
   run_backend_inference.py  executes saved circuits on the Qiskit Aer simulator or IQM hardware
   fetch_iqm_connectivity.py prints an IQM backend's coupling map
 results/
   hpo/<study>/              HPO record and the selected configuration's 5-seed retrains
   ablation/<study>/<variant>/   ablation retrains (same layout as hpo/<study>/best_retrains)
+  scaling/<topology>/nNN/   scaling retrains (same layout)
   diagnostics/              outputs of the three analyses of the retrains
   hardware/<run>/           trained hardware ensembles and their raw QPU / simulator shots
 tests/
@@ -62,15 +65,16 @@ All commands run from the repository root.
 |---|---|
 | Tables IV-V, Figs. 2-3 | `uv run python scripts/hpo_metrics_table.py --hpo-dir results/hpo --output-dir out/paper` |
 | Table I (ablation) | `uv run python scripts/analyse_ablation.py` |
+| Fig. 4 (scaling) | `uv run python scripts/plot_scaling.py --output out/paper/scaling.pdf` |
 | Appendix F, Sec. IV D (FCFW conditioning, noise floor) | `uv run python scripts/fcfw_conditioning.py` and `uv run python scripts/noise_floor.py` |
 | Sec. V D (anticoncentration) | `uv run python scripts/anticoncentration.py` |
 | Table II | `uv run python scripts/compute_distance_metrics.py results/hardware/*/circuit_artifact.json --n-seeds 50` |
-| Figs. 4-5 | `uv run python scripts/plot_qpu_distance.py results/hardware/*/circuit_artifact.json --output-dir out/paper` |
+| Figs. 5-6 | `uv run python scripts/plot_qpu_distance.py results/hardware/*/circuit_artifact.json --output-dir out/paper` |
 
 The analysis scripts recompute the exact $2^{20}$-state distributions of every retrained model, which takes a while.
 - `hpo_metrics_table.py` caches per-study results in `out/paper/_cache`.
 - The diagnostics scripts resume from their JSON files in `results/diagnostics/`; delete a file to recompute it.
-- The Ensemble and FCFW rows of Table II draw samples from the component shots in proportion to the weights. `--n-seeds 50` reports mean and standard deviation over resampling seeds 0-49. Figs. 4-5 use seed 0 (`--seed`).
+- The Ensemble and FCFW rows of Table II draw samples from the component shots in proportion to the weights. `--n-seeds 50` reports mean and standard deviation over resampling seeds 0-49. Figs. 5-6 use seed 0 (`--seed`).
 
 ### Retraining (hours, CPU)
 
@@ -89,6 +93,12 @@ uv run python scripts/run_ablation.py --all-sparse --fp32
 ```
 
 `--fp32` trains in float32 (iqpopt otherwise enables float64); see `results/ablation/README.md` for which studies used which precision.
+
+Scaling (81 runs; 28 and 30 qubits need about 70 min and 2.9 h per run, and 30 qubits peaks at 87 GB; see `results/scaling/README.md`):
+
+```bash
+uv run python scripts/run_scaling.py --sizes 12 16 20 24 28 30 --fp32
+```
 
 Hardware ensembles (the 20-qubit config was reconstructed from the saved run config of the selected 2D-grid configuration):
 
@@ -115,6 +125,8 @@ The IQM backend needs IQM Resonance credentials.
 
 `results/ablation/<study>/<variant>/seed_00k/` holds the same files for the 240 ablation runs. `summary.json` and `table_rows.tex` are the analysed results behind Table I. `results/ablation/README.md` describes the setup.
 
+`results/scaling/<topology>/nNN/seed_00k/` holds the same files for the scaling runs.
+
 `results/diagnostics/` holds `fcfw_conditioning.json`, `noise_floor.json` and `anticoncentration.json`, with a README describing each analysis and its outcome.
 
 `results/hardware/<run>/` holds:
@@ -124,4 +136,4 @@ The IQM backend needs IQM Resonance credentials.
 
 The 20-qubit run has both QPU and Qiskit Aer shots; the 54-qubit run has QPU shots only.
 
-Saved models reload with `src.circuit_artifacts.restore_circuit_artifact` (hardware runs) or with `BoostedEnsemble.load` from `ensemble.npz` and the run's `config.json` (HPO and ablation retrains, see `results/ablation/README.md`).
+Saved models reload with `src.circuit_artifacts.restore_circuit_artifact` (hardware runs) or with `BoostedEnsemble.load` from `ensemble.npz` and the run's `config.json` (HPO, ablation and scaling retrains, see `results/ablation/README.md`).

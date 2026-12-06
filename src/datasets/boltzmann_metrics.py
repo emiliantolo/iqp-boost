@@ -36,11 +36,15 @@ def spin_covariance_from_probs(exact_probs: np.ndarray) -> np.ndarray:
     if 2 ** n_qubits != len(p):
         raise ValueError("exact_probs length must be a power of 2")
 
-    indices = np.arange(len(p), dtype=np.int64)
-    bits = ((indices[:, None] >> np.arange(n_qubits)) & 1).astype(np.float64)
-    spins = 1.0 - 2.0 * bits
-    mean = p @ spins
-    second_moment = (spins.T * p) @ spins
+    mean = np.zeros(n_qubits)
+    second_moment = np.zeros((n_qubits, n_qubits))
+    chunk = 2**20  # bounds the (states x qubits) spin matrix, which needs hundreds of GB beyond ~26 qubits
+    for start in range(0, len(p), chunk):
+        indices = np.arange(start, min(start + chunk, len(p)), dtype=np.int64)
+        spins = 1.0 - 2.0 * ((indices[:, None] >> np.arange(n_qubits)) & 1)
+        weights = p[start:start + chunk]
+        mean += weights @ spins
+        second_moment += (spins.T * weights) @ spins
     return second_moment - np.outer(mean, mean)
 
 

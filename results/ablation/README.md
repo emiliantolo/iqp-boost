@@ -27,7 +27,7 @@ uv run python scripts/analyse_ablation.py
 
 **Outcome.**
 - `lambda_scheduled` gave the lowest FCFW exact TVD on all 16 studies and won all 80 paired seeds against both alternatives. Mean FCFW margins ranged from 0.17 (Hopfield P=1 beta=2.0, grid 2D, against lambda_1) to 0.62 (Bernoulli R=4 p=0.08, grid 2D, against lambda_0).
-- `lambda_scheduled` reproduces the published mean FCFW TVD to within 0.017 on every study; no paired difference is significant (|t| <= 2.0, 5 seeds).
+- `lambda_scheduled` reproduces the published mean FCFW TVD to within 0.018 on every study; no paired difference is significant (|t| <= 2.0, 5 seeds).
 - On Bernoulli R=4 p=0.08, grid 2D:
   - `lambda_0` keeps the sequential TVD near 0.84 over all ten components (the components refit the same modes); its FCFW centre fractions are 0.040-0.430.
   - `lambda_1` improves over 3-4 components and then stalls near 0.75; its mean distance to the nearest centre is 3.24, against 1.73 for `lambda_scheduled`.
