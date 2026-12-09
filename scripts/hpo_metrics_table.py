@@ -709,7 +709,7 @@ def generate_hopfield_table(studies: list[dict]) -> str:
     return "\n".join(lines)
 
 
-# ── Figure 1: Bar chart ──────────────────────────────────────────────────────
+# ── Bar chart (Fig. 4) ───────────────────────────────────────────────────────
 
 
 def _build_lookup(studies: list[dict]) -> dict:
@@ -825,7 +825,7 @@ def generate_bar_chart(all_studies: list[dict], output_path: Path) -> None:
     print(f"Saved: {output_path}")
 
 
-# ── Figure 2: Progression plot ──────────────────────────────────────────────
+# ── Progression plot (Fig. 3) ────────────────────────────────────────────────
 
 
 def generate_progression_plot(all_studies: list[dict], output_path: Path,

@@ -1,6 +1,6 @@
 # iqp-boost
 
-Code and results for the paper *Exact Quadratic Functional Boosting for Shallow IQP Circuit Born Machines* (preprint link to be added on release).
+Code and results for the paper *Exact Quadratic Functional Boosting for IQP Circuit Born Machines* (preprint link to be added on release).
 
 Shallow IQP circuit Born machines can be trained classically, but a single shallow circuit often fails to model multimodal distributions. This repository builds ensembles of shallow IQP circuits by boosting. Squared MMD is quadratic in distribution space, so each new component is trained on an exact residual objective: the dual-MMD loss, made of attraction to the data, repulsion from the current ensemble and a self-energy term. Every term reduces to Pauli-Z moments that are estimated classically with [iqpopt](https://github.com/XanaduAI/iqpopt), so training never samples a quantum circuit. An optional fully corrective step (FCFW) refits the mixture weights with a quadratic program.
 
@@ -21,17 +21,19 @@ src/
 configs/
   hpo/                      the 24 HPO studies: {hamming_balls, hopfield} x {heavy_hex, grid_2d, local}
   datasets/hamming_balls/   the two hardware runs (20-qubit 2D grid, 54-qubit IQM Emerald lattice)
+figure_sources/
+  boosting_overview.tex     Fig. 1: standalone TikZ source for the boosting overview schematic
 scripts/
-  hpo_metrics_table.py      Tables IV-V and Figs. 2-3 from results/hpo
+  hpo_metrics_table.py      Tables IV-V and Figs. 3-4 from results/hpo
   run_ablation.py           residual-objective ablation: retrains the selected configurations with a fixed lambda
   analyse_ablation.py       Table I from results/ablation
-  run_scaling.py            Fig. 4: retrains the R=4, p=0.08 Bernoulli target at 12-30 qubits with the 20-qubit hyperparameters
-  plot_scaling.py           Fig. 4 from results/scaling
+  run_scaling.py            Fig. 5: retrains the R=4, p=0.08 Bernoulli target at 12-30 qubits with the 20-qubit hyperparameters
+  plot_scaling.py           Fig. 5 from results/scaling
   fcfw_conditioning.py      Appendix F: conditioning and stability of the FCFW quadratic program
   noise_floor.py            Sec. IV D and Appendix F: residual signal against finite-sample noise
   anticoncentration.py      Sec. V D: collision probabilities of the trained circuits
   compute_distance_metrics.py   Table II from the hardware shots
-  plot_qpu_distance.py      Figs. 5-6 from the hardware shots
+  plot_qpu_distance.py      Figs. 6-7 from the hardware shots
   run_backend_inference.py  executes saved circuits on the Qiskit Aer simulator or IQM hardware
   fetch_iqm_connectivity.py prints an IQM backend's coupling map
 results/
@@ -63,18 +65,19 @@ All commands run from the repository root.
 
 | Paper item | Command |
 |---|---|
-| Tables IV-V, Figs. 2-3 | `uv run python scripts/hpo_metrics_table.py --hpo-dir results/hpo --output-dir out/paper` |
+| Fig. 1 (overview schematic) | `mkdir -p out/paper && pdflatex -output-directory=out/paper figure_sources/boosting_overview.tex` |
+| Tables IV-V, Figs. 3-4 | `uv run python scripts/hpo_metrics_table.py --hpo-dir results/hpo --output-dir out/paper` |
 | Table I (ablation) | `uv run python scripts/analyse_ablation.py` |
-| Fig. 4 (scaling) | `uv run python scripts/plot_scaling.py --output out/paper/scaling.pdf` |
+| Fig. 5 (scaling) | `uv run python scripts/plot_scaling.py --output out/paper/scaling.pdf` |
 | Appendix F, Sec. IV D (FCFW conditioning, noise floor) | `uv run python scripts/fcfw_conditioning.py` and `uv run python scripts/noise_floor.py` |
 | Sec. V D (anticoncentration) | `uv run python scripts/anticoncentration.py` |
 | Table II | `uv run python scripts/compute_distance_metrics.py results/hardware/*/circuit_artifact.json --n-seeds 50` |
-| Figs. 5-6 | `uv run python scripts/plot_qpu_distance.py results/hardware/*/circuit_artifact.json --output-dir out/paper` |
+| Figs. 6-7 | `uv run python scripts/plot_qpu_distance.py results/hardware/*/circuit_artifact.json --output-dir out/paper` |
 
 The analysis scripts recompute the exact $2^{20}$-state distributions of every retrained model, which takes a while.
 - `hpo_metrics_table.py` caches per-study results in `out/paper/_cache`.
 - The diagnostics scripts resume from their JSON files in `results/diagnostics/`; delete a file to recompute it.
-- The Ensemble and FCFW rows of Table II draw samples from the component shots in proportion to the weights. `--n-seeds 50` reports mean and standard deviation over resampling seeds 0-49. Figs. 5-6 use seed 0 (`--seed`).
+- The Ensemble and FCFW rows of Table II draw samples from the component shots in proportion to the weights. `--n-seeds 50` reports mean and standard deviation over resampling seeds 0-49. Figs. 6-7 use seed 0 (`--seed`).
 
 ### Retraining (hours, CPU)
 
@@ -94,7 +97,7 @@ uv run python scripts/run_ablation.py --all-sparse --fp32
 
 `--fp32` trains in float32 (iqpopt otherwise enables float64); see `results/ablation/README.md` for which studies used which precision.
 
-Scaling (81 runs, of which Fig. 4 uses the 75 at 12-28 qubits; 28 and 30 qubits need about 70 min and 2.9 h per run, and 30 qubits peaks at 87 GB; see `results/scaling/README.md`):
+Scaling (81 runs, of which Fig. 5 uses the 75 at 12-28 qubits; 28 and 30 qubits need about 70 min and 2.9 h per run, and 30 qubits peaks at 87 GB; see `results/scaling/README.md`):
 
 ```bash
 uv run python scripts/run_scaling.py --sizes 12 16 20 24 28 30 --fp32

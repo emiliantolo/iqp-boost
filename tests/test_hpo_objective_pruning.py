@@ -35,7 +35,7 @@ def _config(tmp_path, **overrides):
 
 
 def test_tvd_exact_objective_uses_tvd_exact(monkeypatch, tmp_path):
-    def fake_bundle(dataset_spec, config, plot_spec):
+    def fake_bundle(dataset_spec, config):
         return {
             "dataset_name": "Hamming Balls",
             "x_train": np.zeros((4, 4), dtype=np.int8),
@@ -70,7 +70,7 @@ def test_tvd_exact_objective_uses_tvd_exact(monkeypatch, tmp_path):
     config_path.write_text(json.dumps(config))
 
     study = run_hpo(config_path)
-    hpo_dir = next((tmp_path / "hpo").glob("objective_hpo_*"))
+    hpo_dir = tmp_path / "hpo" / "objective_hpo"
     summary = json.loads((hpo_dir / "study_summary.json").read_text())
     assert study.best_value == 0.125
     assert summary["objective_metric"] == "tvd_exact"

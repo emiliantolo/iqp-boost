@@ -1,0 +1,188 @@
+% Fig. 1: training (classical) and inference (quantum). Shallow IQP components m_0..m_t, each covering a different mode, are trained
+% one at a time with the dual-MMD loss from Pauli-Z moments; at inference each shot picks m_i with probability w_i* and runs it.
+\documentclass[tikz,border=1.5mm]{standalone}
+\usepackage{amsmath,braket,lmodern}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{sansmath}\sansmath
+\usetikzlibrary{arrows.meta,calc}
+
+% Palette (Okabe-Ito)
+\definecolor{ink}{HTML}{333F48}
+\definecolor{cData}{HTML}{4A5568}
+\definecolor{cTrain}{HTML}{D55E00}
+\definecolor{cA}{HTML}{0072B2}
+\definecolor{cB}{HTML}{009E73}
+\definecolor{cD}{HTML}{CC79A7}
+
+\tikzset{
+  every node/.style={font=\fontsize{9.5}{11}\selectfont,text=ink},
+  small/.style={font=\fontsize{8.5}{10}\selectfont,align=center},
+  micro/.style={font=\fontsize{7.5}{8.5}\selectfont,align=center},
+  title/.style={font=\fontsize{10.5}{12}\selectfont\bfseries},
+  link/.style={-{Latex[length=1.8mm,width=1.35mm]},line width=.8pt,draw=ink!55},
+  softlink/.style={-{Latex[length=1.6mm,width=1.2mm]},line width=.65pt,draw=ink!40}
+}
+
+% Minimalist IQP circuit icon (3 wires, Hadamard gates, diagonal block)
+% #1=x, #2=y, #3=color
+\newcommand{\iqp}[3]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \foreach \y in {.2,0,-.2} \draw[ink!55,line width=.48pt] (-.48,\y) -- (.48,\y);
+    \foreach \y in {.2,0,-.2} {
+      \draw[ink!60,fill=white,line width=.42pt] (-.40,\y-.065) rectangle (-.27,\y+.065);
+      \draw[ink!60,fill=white,line width=.42pt] (.27,\y-.065) rectangle (.40,\y+.065);}
+    \draw[draw=#3,fill=#3!18,line width=.65pt,rounded corners=1pt] (-.17,-.29) rectangle (.17,.29);
+  \end{scope}%
+}
+
+% Single-mode discrete distribution: 9 bins (0..8), peak at #3, color #4, at (#1,#2)
+\newcommand{\hist}[4]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \foreach \j in {0,...,8} {%
+      \pgfmathsetmacro{\h}{.025+.39*exp(-((\j-#3)^2)/0.55)}%
+      \fill[#4!75] (.115*\j,0) rectangle ++(.082,\h);%
+    }
+    \draw[ink!35,line width=.42pt] (-.03,0) -- (1.03,0);
+  \end{scope}%
+}
+
+% Multimodal target distribution (3 distinct peaks at bins 1, 4, 7), at (#1,#2)
+\newcommand{\multihist}[2]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \foreach \j in {0,...,8} {%
+      \pgfmathsetmacro{\h}{.025+.38*exp(-((\j-1)^2)/0.55)+.31*exp(-((\j-4)^2)/0.55)+.35*exp(-((\j-7)^2)/0.55)}%
+      \fill[cData!75] (.115*\j,0) rectangle ++(.082,\h);%
+    }
+    \draw[ink!40,line width=.48pt] (-.03,0) -- (1.03,0);
+  \end{scope}%
+}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+% ==================== TRAINING PANEL (classical) ====================
+\fill[ink!3.5,draw=ink!10,line width=.5pt,rounded corners=6pt] (-1.52,-1.86) rectangle (10.72,2.24);
+\node[title,anchor=west] at (-1.26,1.90) {Training};
+\node[font=\fontsize{8.5}{10}\selectfont,text=ink!55,anchor=east] at (10.46,1.90) {classical};
+
+% Column headers
+\node[micro,text=ink!58] at (.48,1.38) {circuit};
+\node[micro,text=ink!58] at (1.72,1.38) {distribution};
+
+% Components m_0, m_1, ..., m_t
+\foreach \lab/\c/\y/\pk in {0/cA/.90/1, 1/cB/.18/4, t/cD/-1.20/7} {
+  \node[font=\fontsize{9.2}{10}\selectfont,text=\c!80!black,anchor=east] at (-.06,\y) {$m_{\lab}$};
+  \iqp{.48}{\y}{\c}
+  \hist{1.22}{\y-.20}{\pk}{\c}
+}
+\node[text=ink!45] at (.48,-.46) {$\vdots$};
+\node[text=ink!45] at (1.72,-.46) {$\vdots$};
+
+% Left bracket: ensemble q_{t-1}
+\draw[ink!45,line width=.65pt] (-.60,1.16) -- (-.69,1.16) -- (-.69,-.74) -- (-.60,-.74);
+\node[font=\fontsize{8.2}{9.5}\selectfont,text=ink!72,rotate=90] at (-1.04,.21) {ensemble $q_{t-1}$};
+
+% Left accent for new component m_t
+\draw[cTrain!70,line width=.85pt] (-.60,-.94) -- (-.69,-.94) -- (-.69,-1.46) -- (-.60,-1.46);
+\node[font=\fontsize{8.2}{9.5}\selectfont,text=cTrain,rotate=90] at (-1.04,-1.20) {new};
+
+% dual-MMD loss box (placed first so arrows attach cleanly to anchors)
+\node[draw=ink!55,fill=white,line width=.8pt,rounded corners=3.5pt,
+      minimum width=2.82cm,minimum height=1.00cm,align=center,inner xsep=5pt,inner ysep=3.5pt] (L) at (4.92,-.18)
+  {\fontsize{10.5}{12}\selectfont dual-MMD\\[1.5pt]
+   {\fontsize{7.0}{8}\selectfont\color{ink!62}attract $\cdot$ repel $\cdot$ self-energy}};
+
+% Right bracket on ensemble q_{t-1} -> dual-MMD (straight horizontal arrow)
+\draw[ink!35,line width=.58pt] (2.34,1.12) -- (2.43,1.12) -- (2.43,-.70) -- (2.34,-.70);
+\draw[link] (2.43,-.18) -- node[above,font=\fontsize{8.2}{9.2}\selectfont] {$\langle Z_\omega\rangle_m$} (L.west);
+
+% Multimodal target data above dual-MMD
+\multihist{4.42}{1.08}
+\node[small,anchor=south] at (4.92,1.54) {data $p$};
+\draw[link] (4.92,1.02) -- node[right,font=\fontsize{8.2}{9.2}\selectfont,text=ink!78] {$\langle Z_\omega\rangle_p$} (L.north);
+
+% Boosting loop: dual-MMD optimizes m_t (and advances t -> t+1)
+\draw[link,draw=cTrain,rounded corners=4pt] (L.south) -- (4.92,-1.20) -- (2.40,-1.20);
+\node[font=\fontsize{8.0}{9.2}\selectfont,text=cTrain,anchor=north] at (3.85,-1.28) {optimize $m_t$, $t \to t+1$};
+
+% FCFW box (matching dual-MMD style)
+\node[draw=ink!55,fill=white,line width=.8pt,rounded corners=3.5pt,
+      minimum width=1.38cm,minimum height=1.00cm,align=center,inner sep=3.5pt] (F) at (8.12,-.18)
+  {\fontsize{10}{11}\selectfont FCFW\\[1.5pt]
+   {\fontsize{7.8}{8.5}\selectfont\color{ink!68}reweight}};
+
+% After boosting: components -> FCFW reweighting
+\draw[link] (L.east) -- node[above,font=\fontsize{8.2}{9.2}\selectfont] {$m_i, w_i$} (F.west);
+
+% Subtle data -> FCFW connection (FCFW minimizes MMD^2 to p)
+\draw[softlink,rounded corners=4pt] (5.54,1.26) -| (F.north);
+
+% Arrow from FCFW to refitted weights
+\draw[link] (F.east) -- (9.22,-.18);
+
+% Refitted weights w_i^*
+\begin{scope}[shift={(9.30,-.60)}]
+  \foreach \x/\c/\w/\lab in {0/cA/.82/0, .38/cB/.54/1, 1.00/cD/.68/t} {
+    \fill[\c!78] (\x,0) rectangle ++(.20,\w);
+    \node[font=\fontsize{8.2}{9}\selectfont,text=\c!80!black,anchor=north] at (\x+.10,-.04) {$w^{\ast}_{\lab}$};
+  }
+  \foreach \dx in {.71,.79,.87} \fill[ink!45] (\dx,.26) circle (.022);
+  \draw[ink!40,line width=.48pt] (-.05,0) -- (1.25,0);
+  \node[small,anchor=north] at (.60,-.44) {weights};
+\end{scope}
+
+
+% ==================== INFERENCE PANEL ====================
+\begin{scope}[xshift=2.92cm]
+\fill[ink!3.5,draw=ink!10,line width=.5pt,rounded corners=6pt] (8.10,-1.86) rectangle (14.34,2.24);
+\node[title,anchor=west] at (8.36,1.90) {Inference};
+
+% Bridge arrow from Training weights to Inference
+\draw[link] (7.70,-.18) -- (8.56,-.18);
+
+% Classical step: discrete sampling from w* to choose index i
+\node[draw=ink!50,fill=white,line width=.75pt,rounded corners=3.5pt,
+      minimum width=1.34cm,minimum height=1.00cm] (S) at (9.24,-.18) {};
+\begin{scope}[shift={(9.24,-.18)}]
+  % Mini weight distribution echoing w_0*, w_1*, ..., w_t*, with one bar sampled
+  \fill[cA!28] (-.46,-.04) rectangle ++(.14,.33);
+  \fill[cB!88] (-.25,-.04) rectangle ++(.14,.22);
+  \draw[cB!70!black,line width=.55pt] (-.25,-.04) rectangle ++(.14,.22);
+  \foreach \dx in {.01,.07,.13} \fill[ink!45] (\dx,.07) circle (.015);
+  \fill[cD!28] (.25,-.04) rectangle ++(.14,.27);
+  \draw[ink!40,line width=.42pt] (-.51,-.04) -- (.44,-.04);
+  % Small downward arrow picking the selected bar
+  \draw[-{Latex[length=1.15mm,width=1.0mm]},line width=.65pt,draw=ink!80] (-.18,.39) -- (-.18,.19);
+  % Sampling notation inside box
+  \node[font=\fontsize{8.2}{9}\selectfont,text=ink!88] at (0,-.28) {$i \sim w^{\ast}$};
+\end{scope}
+\node[small,anchor=north] at (9.24,-.80) {pick $m_i$\\[-1pt]with prob.\ $w^{\ast}_i$};
+
+% Quantum sub-panel: only circuit execution & measurement is quantum
+\fill[cA!7,draw=cA!28,line width=.65pt,rounded corners=4.5pt] (10.46,-1.28) rectangle (12.10,.96);
+\node[font=\fontsize{8.5}{10}\selectfont,text=cA!88] at (11.28,.66) {quantum};
+
+\draw[link] (S.east) -- node[above,font=\fontsize{8.2}{9}\selectfont] {$i$} (10.46,-.18);
+
+% Generic selected IQP circuit m_i (minimalist style)
+\begin{scope}[shift={(11.28,-.18)},scale=1.22]
+  \foreach \y in {.2,0,-.2} \draw[ink!55,line width=.48pt] (-.48,\y) -- (.48,\y);
+  \foreach \y in {.2,0,-.2} {
+    \draw[ink!60,fill=white,line width=.42pt] (-.40,\y-.065) rectangle (-.27,\y+.065);
+    \draw[ink!60,fill=white,line width=.42pt] (.27,\y-.065) rectangle (.40,\y+.065);}
+  \draw[draw=ink!70,fill=ink!12,line width=.65pt,rounded corners=1pt] (-.17,-.29) rectangle (.17,.29);
+\end{scope}
+\node[small,anchor=north] at (11.28,-.80) {run $m_i$};
+
+\draw[link] (12.10,-.18) -- (12.54,-.18);
+
+% Color-coded bitstring samples from the mixture
+\node[font=\fontsize{8.2}{10.5}\selectfont\ttfamily,align=left,anchor=west] at (12.58,-.18) {%
+  {\color{cA!80!black}0010110\ldots}\\
+  {\color{cB!75!black}0111010\ldots}\\
+  {\color{cD!80!black}1010110\ldots}};
+\node[small,anchor=north] at (13.42,-.80) {samples};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

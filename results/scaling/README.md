@@ -1,4 +1,4 @@
-# Scaling with the number of qubits (Fig. 4)
+# Scaling with the number of qubits (Fig. 5)
 
 **Question.** Does the gain of boosting over a single circuit persist when the number of qubits grows and the 20-qubit hyperparameters stay fixed?
 
@@ -10,7 +10,7 @@
   - 2D grid, with shapes 4x3, 4x4, 5x4, 6x4, 7x4 and 6x5;
   - fully connected.
 - Seeds: 0-4.
-- 30 qubits: only seeds 0-2 for heavy-hex and 2D grid (about 2.9 h and 87 GB per run). These runs are kept here but left out of Fig. 4 and the paper, because three seeds give too wide a spread for heavy-hex.
+- 30 qubits: only seeds 0-2 for heavy-hex and 2D grid (about 2.9 h and 87 GB per run). These runs are kept here but left out of Fig. 5 and the paper, because three seeds give too wide a spread for heavy-hex.
 - Each run starts from `results/hpo/hamming_balls_20q_k4_p008_<topology>/best_retrains/seed_00k/config.json`. Only the circuit size, the grid shape and the exact-evaluation limits change. There is no new HPO.
 - Each run trains the compute-matched single circuit (Baseline) and the boosted ensemble, then reports exact TVD for Baseline, Ensemble and FCFW.
 - Precision: float32 (`--fp32`).
