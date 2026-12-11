@@ -1,6 +1,6 @@
 # iqp-boost
 
-Code and results for the paper *Exact Quadratic Functional Boosting for IQP Circuit Born Machines* (preprint link to be added on release).
+Code and results for the paper *Exact Quadratic Functional Boosting for IQP Circuit Born Machines* ([arXiv:2612.17060](https://arxiv.org/abs/2612.17060)).
 
 Shallow IQP circuit Born machines can be trained classically, but a single shallow circuit often fails to model multimodal distributions. This repository builds ensembles of shallow IQP circuits by boosting. Squared MMD is quadratic in distribution space, so each new component is trained on an exact residual objective: the dual-MMD loss, made of attraction to the data, repulsion from the current ensemble and a self-energy term. Every term reduces to Pauli-Z moments that are estimated classically with [iqpopt](https://github.com/XanaduAI/iqpopt), so training never samples a quantum circuit. An optional fully corrective step (FCFW) refits the mixture weights with a quadratic program.
 
@@ -31,7 +31,7 @@ scripts/
   plot_scaling.py           Fig. 5 from results/scaling
   fcfw_conditioning.py      Appendix F: conditioning and stability of the FCFW quadratic program
   noise_floor.py            Sec. IV D and Appendix F: residual signal against finite-sample noise
-  anticoncentration.py      Sec. V D: collision probabilities of the trained circuits
+  anticoncentration.py      Sec. V E: collision probabilities of the trained circuits
   compute_distance_metrics.py   Table II from the hardware shots
   plot_qpu_distance.py      Figs. 6-7 from the hardware shots
   run_backend_inference.py  executes saved circuits on the Qiskit Aer simulator or IQM hardware
